@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b331d">
+  <title>Order Here · Zahraan Restaurant Pondicherry</title>
+  <link rel="icon" href="../assets/images/img/fav/fav.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/order.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+</head>
+<body>
+  <svg class="st-1" width="0" height="0" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.5 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.4Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.2a10 10 0 0 0 5.8 5.8L16 13l4 1.5v3A2 2 0 0 1 18 19.5 15 15 0 0 1 4.5 6 2 2 0 0 1 6.5 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="topbar"><div class="container"><div class="topbar-row"><span><span class="live"></span><b>Open Daily</b> &nbsp;·&nbsp; Monday – Sunday · 11:00 AM – 11:00 PM</span><span class="tb-r">Order Here · Eat at Our Hotel · Nellithope, Puducherry</span></div></div></div>
+  <header class="hd" id="hd">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-12 hd-row">
+          <a href="https://wa.me/918870073370" target="_blank" rel="noopener" class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20"><use href="#i-wa"/></svg></a>
+          <nav><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="order.html" class="on">Order Here</a><a href="about.html">Our Story</a><a href="visit.html">Visit</a></nav>
+          <a class="logo" href="../index.html" aria-label="Zahraan home"><img src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"></a>
+          <div class="act"><a href="menu.html" class="btn btn--line btn--sm">Full Menu</a><a href="tel:+918870073370" class="btn btn--sm">Call 88700 73370</a><a href="tel:+918870073370" class="icon-btn call" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="ow-wrap">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <p class="kicker">Step-by-Step Order Builder</p>
+          <h1 class="h2 st-30">Choose Your <em>Categories &amp; Dishes.</em></h1>
+          <p class="lede st-31">Pick a dish from any category, skip what you don't need, and review your complete list before submitting.</p>
+          <div class="ow-cats" id="owCats"></div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-12 col-lg-8" id="owMain"></div>
+        <div class="col-12 col-lg-4">
+          <aside class="ow-side">
+            <h3>Your Plate <span class="st-32" id="owCount">0 items</span></h3>
+            <div class="ow-list" id="owSideList"></div>
+            <button class="btn btn--block" id="owGoReview">Here is Your List →</button>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="ow-notif" id="owNotif">✓ Your order submitted!</div>
+
+  <script src="../assets/data/content.js"></script>
+  <script>
+    (function () {
+      const C = window.SITE_CONTENT || { categories: [], items: [] };
+      const cats = C.categories || [];
+      const items = C.items || [];
+      let catIdx = 0;
+      let viewMode = 'browse'; // 'browse' | 'review' | 'done'
+      let plate = JSON.parse(localStorage.getItem('ak-bag') || '[]'); // [{id, qty, note}]
+      let selectedPortion = {};
+      let lastOrderNo = '';
+
+      const $ = s => document.querySelector(s);
+      const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function savePlate() {
+        localStorage.setItem('ak-bag', JSON.stringify(plate));
+      }
+
+      function notify(msg) {
+        const n = $('#owNotif');
+        n.textContent = msg;
+        n.classList.add('show');
+        clearTimeout(n._t);
+        n._t = setTimeout(() => n.classList.remove('show'), 3600);
+      }
+
+      function addDish(id) {
+        const it = items.find(x => x.id === id);
+        if (!it) return;
+        const p = selectedPortion[id] || (/quarter/i.test(it.name) ? 'Half' : (/half/i.test(it.name) ? 'Half' : ''));
+        const existing = plate.find(l => l.id === id && (l.note || '') === p);
+        if (existing) existing.qty += 1;
+        else plate.push({ id, qty: 1, heat: it.heat ? 1 : null, note: p });
+        savePlate();
+        render();
+      }
+
+      function changeQty(idx, delta) {
+        if (!plate[idx]) return;
+        plate[idx].qty += delta;
+        if (plate[idx].qty <= 0) plate.splice(idx, 1);
+        savePlate();
+        render();
+      }
+
+      function renderCats() {
+        $('#owCats').innerHTML = cats.map((c, i) => {
+          const has = plate.some(l => {
+            const it = items.find(x => x.id === l.id);
+            return it && it.cat === c.id;
+          });
+          return `<button class="ow-cat ${viewMode === 'browse' && i === catIdx ? 'on' : ''} ${has ? 'has' : ''}" data-cidx="${i}">${esc(c.name)}${has ? ' ✓' : ''}</button>`;
+        }).join('') + `<button class="ow-cat ${viewMode === 'review' ? 'on' : ''}" data-review="1">Here is Your List (${plate.reduce((s, l) => s + l.qty, 0)})</button>`;
+      }
+
+      function renderSide() {
+        const totalQty = plate.reduce((s, l) => s + l.qty, 0);
+        $('#owCount').textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
+        if (!plate.length) {
+          $('#owSideList').innerHTML = '<p class="st-33">No dishes chosen yet. Pick from any category on the left.</p>';
+        } else {
+          $('#owSideList').innerHTML = plate.map((l, i) => {
+            const it = items.find(x => x.id === l.id);
+            if (!it) return '';
+            const catName = (cats.find(c => c.id === it.cat) || {}).name || '';
+            return `<div class="ow-li">
+              <div><b>${esc(it.name)}</b><small>${esc(catName)}${l.note ? ' · ' + esc(l.note) : ''}</small></div>
+              <div class="ow-qty"><button data-qidx="${i}" data-d="-1">−</button><span>${l.qty}</span><button data-qidx="${i}" data-d="1">+</button></div>
+            </div>`;
+          }).join('');
+        }
+      }
+
+      function renderMain() {
+        if (viewMode === 'done') {
+          const lines = plate.map(l => {
+            const it = items.find(x => x.id === l.id);
+            return it ? `• ${l.qty} × ${it.name}${l.note ? ' (' + l.note + ')' : ''}` : '';
+          }).filter(Boolean).join('\n');
+          const waHref = 'https://wa.me/918870073370?text=' + encodeURIComponent("Hi Zahraan! Order Submitted (" + lastOrderNo + "):\n" + lines);
+          $('#owMain').innerHTML = `
+            <div class="ow-done">
+              <div class="st-34"><svg width="32" height="32"><use href="#i-check"/></svg></div>
+              <h2 class="h2 st-35">Your Order Submitted!</h2>
+              <p class="lede st-36">Order Reference: <b>${esc(lastOrderNo)}</b>. Once your order is preparing, start heading to Zahraan — your meal will be ready when you arrive.</p>
+              <div class="st-37">
+                <a class="btn btn--wa" href="${waHref}" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-wa"/></svg> Send on WhatsApp</a>
+                <button class="btn btn--line" id="owStartNew">Start New Order</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        if (viewMode === 'review') {
+          $('#owMain').innerHTML = `
+            <div class="ow-review">
+              <p class="kicker">Final Check</p>
+              <h2 class="h2 st-38">Here is Your <em>List</em></h2>
+              <p class="st-39">Review your selected dishes below. You can edit quantities, remove items, or go back to add more categories before submitting.</p>
+              ${plate.length ? `
+                <div class="st-40">
+                  ${plate.map((l, i) => {
+                    const it = items.find(x => x.id === l.id);
+                    if (!it) return '';
+                    const catName = (cats.find(c => c.id === it.cat) || {}).name || '';
+                    return `<div class="ow-li st-41">
+                      <div class="st-42">
+                        <img class="st-43" src="${esc(/^(https?:|data:|\/|\.\.\/)/.test(it.img) ? it.img : "../assets/images/" + (it.img || "img/dish-placeholder.svg"))}" alt="${esc(it.alt || (it.name + ' - Zahraan non-veg hotel in Pondicherry'))}">
+                        <div><b>${esc(it.name)}</b><small>${esc(catName)}${l.note ? ' · ' + esc(l.note) : ''}</small></div>
+                      </div>
+                      <div class="ow-qty">
+                        <button data-qidx="${i}" data-d="-1">−</button><span>${l.qty}</span><button data-qidx="${i}" data-d="1">+</button>
+                        <button class="st-44" data-del="${i}">Remove</button>
+                      </div>
+                    </div>`;
+                  }).join('')}
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-6"><input id="owName" class="form-control st-45" placeholder="Your Name *"></div>
+                  <div class="col-12 col-md-6"><input id="owPhone" class="form-control st-45" placeholder="Mobile Number *"></div>
+                </div>
+                <div class="st-46">
+                  <button class="btn" id="owSubmitBtn">Submit Order</button>
+                  <button class="btn btn--line" id="owBackBrowse">+ Edit / Add More Dishes</button>
+                </div>
+              ` : '<p class="st-47">Your list is empty. Choose dishes from any category first.</p><button class="btn mt-3" id="owBackBrowse">Browse Categories</button>'}
+            </div>`;
+          return;
+        }
+
+        const cat = cats[catIdx];
+        if (!cat) return;
+        const list = items.filter(i => i.cat === cat.id);
+        const pickedInCat = plate.some(l => {
+          const it = items.find(x => x.id === l.id);
+          return it && it.cat === cat.id;
+        });
+        const nextCat = cats[catIdx + 1];
+
+        $('#owMain').innerHTML = `
+          <div class="ow-head">
+            <div>
+              <p class="kicker">Category ${catIdx + 1} of ${cats.length}</p>
+              <h2>${esc(cat.name)}</h2>
+            </div>
+            <div class="ow-next-wrap">
+              ${nextCat
+                ? `<button class="btn btn--sm ${pickedInCat ? 'btn--gold btn-blink' : 'btn--line'}" id="owNextCat">${pickedInCat ? 'Next: ' + esc(nextCat.name) + ' →' : 'Skip / Next: ' + esc(nextCat.name) + ' →'}</button>`
+                : `<button class="btn btn--sm btn--gold btn-blink" id="owGoReviewMain">Finish · Here is Your List →</button>`
+              }
+            </div>
+          </div>
+          <div class="row g-3">
+            ${list.map(it => {
+              const qty = plate.filter(l => l.id === it.id).reduce((s, l) => s + l.qty, 0);
+              const portions = /quarter/i.test(it.name) ? ['Quarter', 'Half', 'Full'] : (/half/i.test(it.name) ? ['Half', 'Full'] : []);
+              const curP = selectedPortion[it.id] || (portions[0] || '');
+              return `<div class="col-12 col-sm-6 col-md-4">
+                <article class="ow-card ${qty ? 'picked' : ''}">
+                  <img src="${esc(/^(https?:|data:|\/|\.\.\/)/.test(it.img) ? it.img : '../assets/images/' + (it.img || 'img/dish-placeholder.svg'))}" alt="${esc(it.alt || (it.name + ' - Zahraan non-veg hotel in Pondicherry'))}" loading="lazy">
+                  <div class="ow-cb">
+                    <h4>${esc(it.name)}</h4>
+                    <p>${esc(it.desc)}</p>
+                    ${portions.length ? `<div class="ow-portion">${portions.map(p => `<button type="button" data-dish="${esc(it.id)}" data-p="${p}" class="${p === curP ? 'on' : ''}">${p}</button>`).join('')}</div>` : ''}
+                    <button class="btn btn--sm btn--block" data-add="${esc(it.id)}">${qty ? '✓ Added (' + qty + ') · + Add More' : '+ Add Dish'}</button>
+                  </div>
+                </article>
+              </div>`;
+            }).join('')}
+          </div>`;
+      }
+
+      function render() {
+        renderCats();
+        renderSide();
+        renderMain();
+      }
+
+      document.addEventListener('click', e => {
+        const cbtn = e.target.closest('[data-cidx]');
+        if (cbtn) { catIdx = +cbtn.dataset.cidx; viewMode = 'browse'; render(); return; }
+        if (e.target.closest('[data-review]') || e.target.closest('#owGoReview') || e.target.closest('#owGoReviewMain')) {
+          viewMode = 'review'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+        }
+        if (e.target.closest('#owNextCat')) {
+          if (catIdx < cats.length - 1) { catIdx++; viewMode = 'browse'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          else { viewMode = 'review'; render(); }
+          return;
+        }
+        if (e.target.closest('#owBackBrowse')) { viewMode = 'browse'; render(); return; }
+        const pbtn = e.target.closest('[data-p]');
+        if (pbtn) { selectedPortion[pbtn.dataset.dish] = pbtn.dataset.p; renderMain(); return; }
+        const abtn = e.target.closest('[data-add]');
+        if (abtn) { addDish(abtn.dataset.add); return; }
+        const qbtn = e.target.closest('[data-qidx]');
+        if (qbtn) { changeQty(+qbtn.dataset.qidx, +qbtn.dataset.d); return; }
+        const dbtn = e.target.closest('[data-del]');
+        if (dbtn) { plate.splice(+dbtn.dataset.del, 1); savePlate(); render(); return; }
+        if (e.target.closest('#owSubmitBtn')) {
+          lastOrderNo = 'ZHR-' + (1000 + Math.floor(Math.random() * 9000));
+          notify('✓ Your order submitted! (' + lastOrderNo + ')');
+          viewMode = 'done';
+          render();
+          return;
+        }
+        if (e.target.closest('#owStartNew')) {
+          plate = []; savePlate(); catIdx = 0; viewMode = 'browse'; render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

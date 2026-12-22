@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zahraan · Dishes Admin Panel</title>
+  <link rel="icon" href="../assets/images/img/fav/fav.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <img class="st-26" src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry">
+      <span>Dishes Admin</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-line" href="../index.html">← View Website</a>
+      <button class="btn btn-gold" id="addBtn">+ Add New Dish</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" id="stats"></section>
+    <div class="toolbar">
+      <div class="search-box"><input id="searchInput" type="search"
+          placeholder="Search dishes by name, description, or origin..."></div>
+    </div>
+    <div class="cats" id="catPills"></div>
+    <div class="grid" id="dishGrid"></div>
+  </main>
+
+  <div class="modal-bg" id="modalBg">
+    <form class="modal" id="dishForm">
+      <div class="modal-hd">
+        <h2 id="modalTitle">Add New Dish</h2>
+        <button type="button" class="btn btn-light" id="closeModal">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="fld">Dish Name *<input name="name" required placeholder="e.g. Hyderabadi Chicken Biryani"></label>
+        <label class="fld">Price (₹ Optional)<input name="price" type="number" step="0.01" min="0"
+            placeholder="Leave blank to hide price"></label>
+        <label class="fld">Category *<select name="cat" id="catSelect" required></select></label>
+        <label class="fld">Subcategory<input name="sub" placeholder="e.g. Chef's Specials"></label>
+        <label class="fld">Origin / From<input name="from" placeholder="e.g. Hyderabad, Telangana"></label>
+        <label class="fld">Pick Local Image<select id="imgPicker">
+            <option value="">-- Select from hotel-images / hero3 --</option>
+          </select></label>
+        <label class="fld full">Image URL or Path *<input name="img" id="imgInput" required
+            placeholder="img/hotel-images/hotel-images_01.webp or https://..."><img id="imgPreview" class="img-preview"
+            alt="Preview"></label>
+        <label class="fld full">Short Description *<textarea name="desc" required
+            placeholder="Brief description of the dish..."></textarea></label>
+        <label class="fld full">New to it? (Explanation)<textarea name="explain"
+            placeholder="Simple explanation for first-time guests..."></textarea></label>
+        <div class="full checks">
+          <label><input type="checkbox" name="veg"> Vegetarian</label>
+          <label><input type="checkbox" name="vegan"> Vegan</label>
+          <label><input type="checkbox" name="gf"> Gluten-Free</label>
+          <label><input type="checkbox" name="nuts"> Contains Nuts</label>
+          <label><input type="checkbox" name="heat"> Spicy / Heat Choice</label>
+          <label><input type="checkbox" name="special"> Today's Special</label>
+          <label><input type="checkbox" name="signature"> Zahraan Signature</label>
+          <label><input type="checkbox" name="weekend"> Weekends Only</label>
+        </div>
+      </div>
+      <div class="modal-ft">
+        <button type="button" class="btn btn-light" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-green" id="saveBtn">Save Dish</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../assets/data/content.js"></script>
+  <script>
+    (function () {
+      let categories = [];
+      let items = [];
+      let activeCat = 'all';
+      let query = '';
+      let editingId = null;
+
+      const $ = s => document.querySelector(s);
+      const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('dish-' + Date.now());
+
+      function showToast(msg) {
+        const t = $('#toast');
+        t.textContent = msg;
+        t.classList.add('on');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('on'), 2600);
+      }
+
+      async function loadData() {
+        if (location.protocol !== 'file:') {
+          try {
+            const res = await fetch('/api/dishes');
+            if (!res.ok) throw new Error('API unavailable');
+            const data = await res.json();
+            categories = data.categories || [];
+            items = data.items || [];
+          } catch (e) {
+            const fallback = window.SITE_CONTENT || await fetch('../assets/data/content.json').then(r => r.json());
+            categories = fallback.categories || [];
+            items = JSON.parse(localStorage.getItem('ak-admin-items') || 'null') || fallback.items || [];
+          }
+          try {
+            const imgRes = await fetch('/api/images');
+            if (imgRes.ok) {
+              const { images } = await imgRes.json();
+              const pk = $('#imgPicker');
+              images.forEach(p => {
+                const o = document.createElement('option');
+                o.value = p;
+                o.textContent = p;
+                pk.appendChild(o);
+              });
+            }
+          } catch (e) { }
+        } else {
+          const fallback = window.SITE_CONTENT || { categories: [], items: [] };
+          categories = fallback.categories || [];
+          items = JSON.parse(localStorage.getItem('ak-admin-items') || 'null') || fallback.items || [];
+        }
+        populateCats();
+        render();
+      }
+
+      async function persist() {
+        localStorage.setItem('ak-admin-items', JSON.stringify(items));
+        try {
+          const res = await fetch('/api/dishes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items })
+          });
+          if (res.ok) { showToast('Saved to menu!'); return; }
+        } catch (e) { }
+        showToast('Saved locally (browser storage)');
+      }
+
+      function populateCats() {
+        const sel = $('#catSelect');
+        sel.innerHTML = categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+        const pills = $('#catPills');
+        const spCnt = items.filter(i => i.special).length;
+        pills.innerHTML = `<button class="cat-pill ${activeCat === 'all' ? 'on' : ''}" data-cat="all">All (${items.length})</button>` +
+          `<button class="cat-pill ${activeCat === 'special' ? 'on' : ''}" data-cat="special">Today's Specials (${spCnt})</button>` +
+          categories.map(c => {
+            const cnt = items.filter(i => i.cat === c.id).length;
+            return `<button class="cat-pill ${activeCat === c.id ? 'on' : ''}" data-cat="${esc(c.id)}">${esc(c.name)} (${cnt})</button>`;
+          }).join('');
+      }
+
+      function renderStats() {
+        const veganCnt = items.filter(i => i.vegan).length;
+        const sigCnt = items.filter(i => i.signature).length;
+        $('#stats').innerHTML = `
+          <div class="stat"><small>Total Dishes</small><b>${items.length}</b></div>
+          <div class="stat"><small>Categories</small><b>${categories.length}</b></div>
+          <div class="stat"><small>Vegan Dishes</small><b>${veganCnt}</b></div>
+          <div class="stat"><small>Signature Picks</small><b>${sigCnt}</b></div>
+        `;
+      }
+
+      function render() {
+        renderStats();
+        populateCats();
+        const q = query.trim().toLowerCase();
+        const filtered = items.filter(it => {
+          if (activeCat === 'special' && !it.special) return false;
+          if (activeCat !== 'all' && activeCat !== 'special' && it.cat !== activeCat) return false;
+          if (!q) return true;
+          return (it.name + ' ' + it.desc + ' ' + (it.from || '') + ' ' + (it.sub || '')).toLowerCase().includes(q);
+        });
+        const catName = id => (categories.find(c => c.id === id) || {}).name || id;
+        $('#dishGrid').innerHTML = filtered.length ? filtered.map(it => `
+          <article class="card">
+            <div class="card-img"><img src="${esc(/^(https?:|data:|\/|\.\.\/)/.test(it.img || "") ? it.img : "../assets/images/" + (it.img || "img/dish-placeholder.svg"))}" alt="${esc(it.alt || (it.name + ' - Zahraan non-veg hotel in Pondicherry'))}" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>${esc(it.name)}</h3>
+                ${Number(it.price) > 0 ? `<span class="price">₹${Number(it.price).toFixed(2).replace(/\.00$/, '')}</span>` : ''}
+              </div>
+              <div class="meta">${esc(catName(it.cat))}${it.sub ? ' · ' + esc(it.sub) : ''}${it.from ? ' · ' + esc(it.from) : ''}</div>
+              <p class="desc">${esc(it.desc)}</p>
+              <div class="badges">
+                ${it.vegan ? '<span class="badge v">VEGAN</span>' : it.veg ? '<span class="badge v">VEG</span>' : ''}
+                ${it.gf ? '<span class="badge">GF</span>' : ''}
+                ${it.heat ? '<span class="badge">SPICY</span>' : ''}
+                ${it.special ? '<span class="badge sig">TODAY\'S SPECIAL</span>' : ''}
+                ${it.signature ? '<span class="badge sig">SIGNATURE</span>' : ''}
+                ${it.weekend ? '<span class="badge sig">WEEKEND</span>' : ''}
+              </div>
+              <div class="card-acts">
+                <button class="btn btn-light" data-edit="${esc(it.id)}">Edit</button>
+                <button class="btn btn-danger" data-del="${esc(it.id)}">Delete</button>
+              </div>
+            </div>
+          </article>
+        `).join('') : '<p class="st-27">No dishes match your filter.</p>';
+      }
+
+      function openModal(item) {
+        const f = $('#dishForm');
+        f.reset();
+        editingId = item ? item.id : null;
+        $('#modalTitle').textContent = item ? 'Edit Dish' : 'Add New Dish';
+        if (item) {
+          f.name.value = item.name || '';
+          f.price.value = item.price != null ? item.price : '';
+          f.cat.value = item.cat || (categories[0] && categories[0].id) || 'curries';
+          f.sub.value = item.sub || '';
+          f.from.value = item.from || '';
+          f.img.value = item.img || '';
+          f.desc.value = item.desc || '';
+          f.explain.value = item.explain || '';
+          f.veg.checked = !!item.veg;
+          f.vegan.checked = !!item.vegan;
+          f.gf.checked = !!item.gf;
+          f.nuts.checked = !!item.nuts;
+          f.heat.checked = !!item.heat;
+          f.special.checked = !!item.special;
+          f.signature.checked = !!item.signature;
+          f.weekend.checked = !!item.weekend;
+        } else {
+          f.img.value = '../assets/images/img/hotel-images/hotel-images_01.webp';
+        }
+        $('#imgPreview').src = f.img.value || '../assets/images/img/hotel-images/hotel-images_01.webp';
+        $('#modalBg').classList.add('open');
+      }
+
+      function closeModal() {
+        $('#modalBg').classList.remove('open');
+      }
+
+      $('#addBtn').addEventListener('click', () => openModal(null));
+      $('#closeModal').addEventListener('click', closeModal);
+      $('#cancelBtn').addEventListener('click', closeModal);
+      $('#modalBg').addEventListener('click', e => { if (e.target === $('#modalBg')) closeModal(); });
+
+      $('#imgPicker').addEventListener('change', e => {
+        if (e.target.value) {
+          $('#imgInput').value = e.target.value;
+          $('#imgPreview').src = e.target.value;
+        }
+      });
+      $('#imgInput').addEventListener('input', e => {
+        $('#imgPreview').src = e.target.value || '../assets/images/img/hotel-images/hotel-images_01.webp';
+      });
+
+      $('#searchInput').addEventListener('input', e => { query = e.target.value; render(); });
+      $('#catPills').addEventListener('click', e => {
+        const b = e.target.closest('[data-cat]');
+        if (!b) return;
+        activeCat = b.dataset.cat;
+        render();
+      });
+
+      $('#dishGrid').addEventListener('click', async e => {
+        const ed = e.target.closest('[data-edit]');
+        if (ed) {
+          const it = items.find(x => x.id === ed.dataset.edit);
+          if (it) openModal(it);
+          return;
+        }
+        const dl = e.target.closest('[data-del]');
+        if (dl) {
+          const it = items.find(x => x.id === dl.dataset.del);
+          if (!it || !confirm(`Delete "${it.name}"?`)) return;
+          items = items.filter(x => x.id !== it.id);
+          render();
+          await persist();
+        }
+      });
+
+      $('#dishForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const f = e.target;
+        const name = f.name.value.trim();
+        const id = editingId || (slug(name) + (items.some(x => x.id === slug(name)) ? '-' + Date.now().toString().slice(-4) : ''));
+        const existing = editingId ? items.find(x => x.id === editingId) : null;
+        const next = Object.assign({}, existing || {}, {
+          id,
+          key: (existing && existing.key) || id,
+          name,
+          price: parseFloat(f.price.value) || 0,
+          cat: f.cat.value,
+          sub: f.sub.value.trim() || 'House Specials',
+          from: f.from.value.trim(),
+          img: f.img.value.trim(),
+          desc: f.desc.value.trim(),
+          explain: f.explain.value.trim() || f.desc.value.trim(),
+          veg: f.veg.checked || f.vegan.checked,
+          vegan: f.vegan.checked,
+          gf: f.gf.checked,
+          nuts: f.nuts.checked,
+          heat: f.heat.checked,
+          special: f.special.checked,
+          signature: f.signature.checked,
+          weekend: f.weekend.checked,
+          order: existing && existing.order != null ? existing.order : items.length + 1,
+          ingredients: (existing && existing.ingredients) || []
+        });
+        if (editingId) {
+          items = items.map(x => x.id === editingId ? next : x);
+        } else {
+          items.unshift(next);
+        }
+        closeModal();
+        render();
+        await persist();
+      });
+
+      loadData();
+    })();
+  </script>
+</body>
+
+</html>
