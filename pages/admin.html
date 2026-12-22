@@ -19,6 +19,7 @@
       <img class="st-26" src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry">
       <span>Dishes Admin</span>
     </div>
+    <nav class="adm-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="spice-map.html">Spice Map</a><a href="about.html">Our Story</a><a href="visit.html">Visit</a></nav>
     <div class="top-actions">
       <a class="btn btn-line" href="../index.html">← View Website</a>
       <button class="btn btn-gold" id="addBtn">+ Add New Dish</button>
@@ -184,7 +185,7 @@
         const catName = id => (categories.find(c => c.id === id) || {}).name || id;
         $('#dishGrid').innerHTML = filtered.length ? filtered.map(it => `
           <article class="card">
-            <div class="card-img"><img src="${esc(/^(https?:|data:|\/|\.\.\/)/.test(it.img || "") ? it.img : "../assets/images/" + (it.img || "img/dish-placeholder.svg"))}" alt="${esc(it.alt || (it.name + ' - Zahraan non-veg hotel in Pondicherry'))}" loading="lazy"></div>
+            <div class="card-img"><img src="${esc(/^(https?:|data:|\/|\.\.\/)/.test(it.img || "") ? it.img : "../assets/images/" + (it.img || "placeholder.jpg"))}" alt="${esc(it.alt || (it.name + ' - Zahraan non-veg hotel in Pondicherry'))}" loading="lazy"></div>
             <div class="card-body">
               <div class="card-top">
                 <h3>${esc(it.name)}</h3>

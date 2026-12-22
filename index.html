@@ -28,7 +28,8 @@
   <link rel="stylesheet" href="assets/css/zahraan-intro.css">
   <link rel="stylesheet" href="assets/css/app.css">
   <script src="assets/js/masks.js"></script>
-  <script src="assets/js/zahraan-intro.js" data-target="[data-ak-logo]" data-base="assets/images/preloader-images/"></script>
+  <script src="assets/js/zahraan-intro.js" data-target="[data-ak-logo]"
+    data-base="assets/images/preloader-images/"></script>
   <link rel="stylesheet" href="assets/css/utilities.css">
 </head>
 
@@ -150,11 +151,16 @@
             aria-label="WhatsApp Zahraan"><svg width="20" height="20">
               <use href="#i-wa" />
             </svg></a>
-          <nav><a href="index.html" class="on">Home</a><a href="pages/menu.html">Menu</a><a href="pages/spice-map.html">Spice Map</a><a href="pages/about.html">Our Story</a><a href="pages/visit.html">Visit</a></nav>
-          <a class="logo" href="index.html" aria-label="Zahraan home"><img data-ak-logo src="assets/images/img/logo/zahraan-logo.png"
-              alt="Zahraan - non-veg hotel in Pondicherry"></a>
-          <div class="act"><button class="btn btn--sm bag-btn" id="bagBtn" data-open="bag" aria-label="Your order"><svg
-                width="16" height="16">
+          <nav><a href="index.html" class="on">Home</a><a href="pages/menu.html">Menu</a><a
+              href="pages/spice-map.html">Spice Map</a><a href="pages/about.html">Our Story</a><a
+              href="pages/visit.html">Visit</a></nav>
+          <a class="logo" href="index.html" aria-label="Zahraan home"><img data-ak-logo
+              src="assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"></a>
+          <div class="act"><button class="icon-btn fav-nav-btn" id="favBtn" data-open="favs" aria-label="Favorites"><svg
+                width="18" height="18">
+                <use href="#i-heart" />
+              </svg><span class="fav-cnt" id="favCount">0</span></button><button class="btn btn--sm bag-btn" id="bagBtn"
+              data-open="bag" aria-label="Your order"><svg width="16" height="16">
                 <use href="#i-bag" />
               </svg> Order <span class="bag-cnt" id="bagCount">0</span></button><button class="btn btn--line btn--sm"
               data-open="reserve">Book a table</button><a href="tel:+918870073370" class="btn btn--sm js-call">Call
@@ -187,9 +193,17 @@
             <div class="hero-slider fx" id="heroSlider">
               <div class="hs-track" id="hsTrack"></div>
               <div class="hs-controls">
-                <button class="hs-nav hs-prev" id="hsPrev" type="button" aria-label="Previous dish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+                <button class="hs-nav hs-prev" id="hsPrev" type="button" aria-label="Previous dish"><svg width="18"
+                    height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg></button>
                 <div class="hs-dots" id="hsDots"></div>
-                <button class="hs-nav hs-next" id="hsNext" type="button" aria-label="Next dish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+                <button class="hs-nav hs-next" id="hsNext" type="button" aria-label="Next dish"><svg width="18"
+                    height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg></button>
               </div>
             </div>
           </div>
@@ -204,16 +218,17 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <div class="text-center st-3">
-              <h2 class="h2 fx" data-cms="home.specials.title">Today's <em>Specials</em></h2>
-              <p class="lede fx st-4" data-cms="home.specials.lede">Fresh
-                from the tawa, today. Zahraan's favourites and this weekend's biryani — tap any plate for the story
-                behind it.</p>
+            <div class="sec-hd st-3">
+              <div>
+                <p class="kicker" data-cms="home.specials.kicker">Our Signatures</p>
+                <h2 class="h2 fx st-5" data-cms="home.specials.title" data-aos="fade-right">Signature <em>Dishes</em>
+                </h2>
+              </div>
+              <p class="lede fx" data-cms="home.specials.lede" data-aos="fade-left" data-aos-delay="100">Four house
+                specials crafted the Zahraan way — Laham Mashwi, Laham Muhammar, Tawa Platter and Mini Platter.</p>
             </div>
             <div class="rail-wrap">
               <div class="rail" id="rail"></div>
-              <div class="rail-nav"><button class="ar" id="spPrev" aria-label="Previous special"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button
-                  class="ar" id="spNext" aria-label="Next special"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
             </div>
           </div>
         </div>
@@ -236,7 +251,7 @@
         </div>
         <div class="row g-4">
           <div class="col-12 col-md-4">
-            <div class="di-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="di-card" data-aos="fade-right" data-aos-delay="60">
               <span class="di-num">01</span>
               <h3>See the Menu</h3>
               <p>Explore our biryani, tiffins, curries, grills, and signature desserts crafted fresh every day.</p>
@@ -246,7 +261,7 @@
             </div>
           </div>
           <div class="col-12 col-md-4">
-            <div class="di-card di-card--accent" data-aos="fade-up" data-aos-delay="140">
+            <div class="di-card di-card--accent" data-aos="zoom-in" data-aos-delay="140">
               <span class="di-num">02</span>
               <h3>Order Here</h3>
               <p>Select your dishes and spice levels right here and send your order directly on WhatsApp.</p>
@@ -256,7 +271,7 @@
             </div>
           </div>
           <div class="col-12 col-md-4">
-            <div class="di-card" data-aos="fade-up" data-aos-delay="230">
+            <div class="di-card" data-aos="fade-left" data-aos-delay="220">
               <span class="di-num">03</span>
               <h3>Eat at Our Hotel</h3>
               <p>Dine in with family and friends daily from 11:00 AM – 11:00 PM at Zahraan, Puducherry.</p>
@@ -271,15 +286,18 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <div class="text-center mb-4">
-              <p class="kicker fx"><span data-cms="home.menu.kicker">The menu</span> · <span id="itemCount">147</span>
-                dishes</p>
-              <h2 class="h2 fx st-6" data-cms="home.menu.title">Your taste buds <em>will
-                  travel.</em></h2>
-              <p class="lede fx st-7" data-cms="home.menu.lede">From sizzling starters and charcoal-grilled Al-Faham to slow-cooked biriyanis, coastal seafood, fresh juices, mojitoes &amp; Kunafa — open 11 AM to 11 PM daily. Pick a category to explore.</p>
+            <div class="sec-hd mb-4">
+              <div>
+                <p class="kicker fx"><span data-cms="home.menu.kicker">The menu</span> · <span id="itemCount">147</span>
+                  dishes</p>
+                <h2 class="h2 fx st-6" data-cms="home.menu.title" data-aos="fade-right">Your taste buds <em>will
+                    travel.</em></h2>
+              </div>
+              <p class="lede fx" data-cms="home.menu.lede" data-aos="fade-left" data-aos-delay="100">From sizzling
+                starters and charcoal-grilled Al-Faham to slow-cooked biriyanis, coastal seafood, fresh juices, mojitoes
+                &amp; Kunafa — open 11 AM to 11 PM daily. Pick a category to explore.</p>
             </div>
-            <div class="msearch fx st-8"><label class="search"><svg width="18"
-                  height="18">
+            <div class="msearch fx st-8"><label class="search"><svg width="18" height="18">
                   <use href="#i-search" />
                 </svg><input id="q" type="search" placeholder="Search all 147 dishes: biryani, al-faham, vegan…"
                   autocomplete="off" aria-label="Search the menu"></label>
@@ -292,12 +310,15 @@
                     id="veganN">32</span> <span data-cms="home.menu.veganTitle">vegan dishes, including fresh pressed
                     juices and virgin mojitoes</span></b><em data-cms="home.menu.veganText">Made with oat milk and
                   coconut oil. No dairy, no ghee.</em></span><span class="vb-pics"><img
-                  src="assets/images/Food-Menu/juice/zahraan-mango-juice.png" alt="Mango Juice - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.0" data-w="200"><img
-                  src="assets/images/Food-Menu/mojito/zahraan-lemon-mojito.png" alt="Lemon Mojito - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.1"
+                  src="assets/images/Food-Menu/juice/zahraan-mango-juice.png"
+                  alt="Mango Juice - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.0"
+                  data-w="200"><img src="assets/images/Food-Menu/mojito/zahraan-lemon-mojito.png"
+                  alt="Lemon Mojito - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.1"
                   data-w="200"></span><span class="vb-go">See the vegan menu <svg width="16" height="16">
                   <use href="#i-arrow" />
                 </svg></span></button>
             <div class="day" id="day"></div>
+            <div class="day-cta"><a href="pages/menu.html#full-menu" class="btn">View All Menu &rarr;</a></div>
           </div>
         </div>
       </div>
@@ -307,11 +328,13 @@
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <div class="st-9">
-              <p class="kicker fx" data-cms="home.map.kicker">Where your plate comes from</p>
-              <h2 class="h2 fx st-6" data-cms="home.map.title">A map of India, <em>made of
-                  spice.</em></h2>
-              <p class="lede fx st-10" data-cms="home.map.lede">Every dish on
+            <div class="sec-hd st-9">
+              <div>
+                <p class="kicker fx" data-cms="home.map.kicker">Where your plate comes from</p>
+                <h2 class="h2 fx st-6" data-cms="home.map.title" data-aos="fade-right">A map of India, <em>made of
+                    spice.</em></h2>
+              </div>
+              <p class="lede fx" data-cms="home.map.lede" data-aos="fade-left" data-aos-delay="100">Every dish on
                 our menu comes from a real place. Tap a city to meet its dish, what's in it, and what it tastes like if
                 it's new to you.</p>
             </div>
@@ -319,21 +342,12 @@
               <div>
                 <div class="pop fx st-11" id="pop"></div>
               </div>
-              <div class="map-art fx d-10" id="mapArt" data-tilt>
-                <img src="assets/images/img/site/spice-map.webp" alt="Map of India made of spices - Zahraan non-veg hotel in Pondicherry" loading="lazy"
+              <div class="map-art fx d-10" id="mapArt" data-tilt data-aos="zoom-in" data-aos-delay="120">
+                <img src="assets/images/img/site/spice-map.webp"
+                  alt="Map of India made of spices - Zahraan non-veg hotel in Pondicherry" loading="lazy"
                   data-cms-src="home.map.img" data-w="1000">
                 <svg class="lines" id="mapLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
               </div>
-            </div>
-            <div class="guide">
-              <div class="sec-hd st-12">
-                <h3 class="fx st-13" data-cms="home.map.guideTitle">
-                  The spice guide</h3>
-                <p class="fx st-14" data-cms="home.map.guideLede">Tap a spice to see
-                  what it tastes like and the dishes it's in</p>
-              </div>
-              <div class="spices" id="spices"></div>
-              <div class="in-dishes" id="inDishes"></div>
             </div>
           </div>
         </div>
@@ -362,27 +376,18 @@
         <div class="jr-stage" id="jrStage">
           <div class="jr-track" id="jrTrack"></div>
         </div>
-        <div class="container">
-          <div class="row">
-            <div class="col-12">
-              <div class="jr-foot">
-                <div class="jr-count"><b id="jrNo">A</b><span id="jrCountText">Order to Table · 6 steps</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="rv solo" id="reviews" data-aos="fade-up">
+    <section class="rv solo" id="reviews" data-aos="zoom-in">
       <div class="container">
         <div class="row">
           <div class="col-12">
             <div class="st-16" hidden>
               <p class="kicker fx" data-cms="home.reviews.kicker">What people say</p>
               <div class="stars fx st-17">★★★★★</div>
-              <p class="fx st-18"><span
-                  class="ph" data-cms="home.reviews.quote">“Your best Google review will go here, in the guest's own
+              <p class="fx st-18"><span class="ph" data-cms="home.reviews.quote">“Your best Google review will go here,
+                  in the guest's own
                   words.”</span></p>
               <p class="fx st-19" data-cms="home.reviews.note">Placeholder:
                 reviews will come from your Google or Yelp page. None are made up.</p>
@@ -401,12 +406,12 @@
               <h3 class="fx" data-cms="home.reviews.newsletterTitle">We'd love to stay in touch.</h3>
               <p class="fx d-6" data-cms="home.reviews.newsletterText">Hear about the weekend special
                 first, plus new dishes, festival menus and the odd spice story.</p>
-              <div class="st-21"><a
-                  class="btn js-ig fx d-12" href="https://www.instagram.com/zahraan_pondicherry/"
+              <div class="st-21"><a class="btn js-ig fx d-12" href="https://www.instagram.com/zahraan_pondicherry/"
                   target="_blank" rel="noopener"><svg width="16" height="16">
                     <use href="#i-ig" />
-                  </svg> Follow <span data-handle>@zahraan_pondicherry</span></a><a class="btn btn--line fx d-16" href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank"
-                  rel="noopener"><svg width="16" height="16">
+                  </svg> Follow <span data-handle>@zahraan_pondicherry</span></a><a class="btn btn--line fx d-16"
+                  href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank" rel="noopener"><svg
+                    width="16" height="16">
                     <use href="#i-fb" />
                   </svg> Facebook</a></div>
             </div>
@@ -419,36 +424,44 @@
     <div class="container">
       <div class="row g-4 foot-top">
         <div class="col-6 col-md-3 fx">
-          <h5>Our Menu</h5><a href="index.html#specials">Today's Specials</a><a href="pages/menu.html">Full Menu (14
+          <h5>Our Menu</h5><a href="index.html#specials">Signature Dishes</a><a href="pages/menu.html">Full Menu (14
             Categories)</a><a href="pages/menu.html#menu-desserts">Desserts &amp; Kunafa</a><a
             href="pages/menu.html#menu-drinks">Juices &amp; Mojitoes</a><a href="pages/spice-map.html">Spice Map</a>
         </div>
         <div class="col-6 col-md-3 fx d-8">
           <h5>Order &amp; Events</h5><a data-open="bag">Order on WhatsApp</a><a data-open="reserve">Book a Table</a><a
-            href="pages/about.html">About Us &amp; Founders</a><a
-            href="pages/admin.html">Manage Dishes (Admin)</a>
+            href="pages/about.html">About Us &amp; Founders</a><a href="pages/admin.html">Manage Dishes (Admin)</a>
         </div>
         <div class="col-6 col-md-3 fx d-16">
           <h5>Locate Us</h5>
           <p class="js-addr">1st Floor, Plot No: 2 &amp; 3, 1st Cross, Nellithope, Anna Nagar, Puducherry, 605005</p>
-          <p class="js-today">Monday – Sunday · 11:00 AM – 11:00 PM</p><a href="pages/visit.html">Visit &amp; Hours</a><a
-            class="js-dir" target="_blank" rel="noopener">Get Directions →</a>
+          <p class="js-today">Monday – Sunday · 11:00 AM – 11:00 PM</p><a href="pages/visit.html">Visit &amp;
+            Hours</a><a class="js-dir" target="_blank" rel="noopener">Get Directions →</a>
         </div>
         <div class="col-6 col-md-3 fx d-24">
-          <h5>Call Us</h5><a class="js-tel" href="tel:+918870073370">+91 88700 73370</a><a
-            href="mailto:zahraan@gmail.com" class="js-mail">zahraan@gmail.com</a><a class="js-ig st-22"
-            href="https://www.instagram.com/zahraan_pondicherry/" target="_blank" rel="noopener"><svg width="15" height="15">
-              <use href="#i-ig" />
-            </svg><span data-handle>@zahraan_pondicherry</span></a><a class="st-22" na
-            href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank" rel="noopener"><svg width="15" height="15">
-              <use href="#i-fb" />
-            </svg>Facebook</a><a class="st-22" href="https://wa.me/918870073370" target="_blank" rel="noopener"><svg width="15" height="15">
-              <use href="#i-wa" />
-            </svg>WhatsApp Us</a>
+          <h5>Call Us</h5>
+          <a class="js-tel" href="tel:+918870073370">+91 88700 73370</a>
+          <a href="mailto:zahraan@gmail.com" class="js-mail">zahraan@gmail.com</a>
+          <h5 class="foot-sub">Stay Connected</h5>
+          <div class="foot-social">
+            <a class="fs-btn fs-ig js-ig" href="https://www.instagram.com/zahraan_pondicherry/" target="_blank"
+              rel="noopener" aria-label="Instagram" title="Instagram"><svg width="20" height="20">
+                <use href="#i-ig" />
+              </svg></a>
+            <a class="fs-btn fs-fb" href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank"
+              rel="noopener" aria-label="Facebook" title="Facebook"><svg width="20" height="20">
+                <use href="#i-fb" />
+              </svg></a>
+            <a class="fs-btn fs-wa" href="https://wa.me/918870073370" target="_blank" rel="noopener"
+              aria-label="WhatsApp" title="WhatsApp"><svg width="20" height="20">
+                <use href="#i-wa" />
+              </svg></a>
+          </div>
         </div>
       </div>
       <div class="wordmark fx" id="wordmark" aria-hidden="true">Zahraan</div>
-      <div class="foot-bot"><img src="assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"><span>© <span id="yr"></span> Zahraan ·
+      <div class="foot-bot"><img src="assets/images/img/logo/zahraan-logo.png"
+          alt="Zahraan - non-veg hotel in Pondicherry"><span>© <span id="yr"></span> Zahraan ·
           <span data-cms="settings.footerTagline">Every plate, crafted with tradition.</span></span></div>
     </div>
   </footer>
@@ -474,16 +487,23 @@
 
   <div class="mpage" id="mpage" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
     <div class="mp-top">
-      <div class="st-23"><button class="mp-back" data-mp-close><svg width="18"
-            height="18">
+      <div class="st-23"><button class="mp-back" data-mp-close><svg width="18" height="18">
             <use href="#i-arrow" />
-          </svg><span>All menus</span></button><a href="https://wa.me/918870073370" target="_blank" rel="noopener"
+          </svg><span>All menus</span></button>
+        <nav class="mp-nav" aria-label="Primary"><a href="index.html">Home</a><a href="pages/menu.html"
+            class="on">Menu</a><a href="pages/spice-map.html">Spice Map</a><a href="pages/about.html">Our Story</a><a
+            href="pages/visit.html">Visit</a></nav><a href="https://wa.me/918870073370" target="_blank" rel="noopener"
           class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20">
             <use href="#i-wa" />
-          </svg></a></div>
-      <img class="mp-logo" src="assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry" data-mp-close>
-      <div class="st-23"><button class="icon-btn bag-btn" id="mpBag" data-open="bag"
-          aria-label="Your order"><svg width="18" height="18">
+          </svg></a>
+      </div>
+      <img class="mp-logo" src="assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"
+        data-mp-close>
+      <div class="st-23"><button class="icon-btn fav-nav-btn" id="mpFav" data-open="favs" aria-label="Favorites"><svg
+            width="18" height="18">
+            <use href="#i-heart" />
+          </svg><span class="fav-cnt" id="favCount2">0</span></button><button class="icon-btn bag-btn" id="mpBag"
+          data-open="bag" aria-label="Your order"><svg width="18" height="18">
             <use href="#i-bag" />
           </svg><span class="bag-cnt" id="bagCount2">0</span></button><a href="tel:+918870073370"
           class="icon-btn js-call" id="mpCall" aria-label="Call Zahraan"><svg width="20" height="20">
@@ -515,12 +535,12 @@
 
   <script src="assets/js/lenis.min.js"></script>
   <script src="assets/js/qr.js"></script>
-  <script src="assets/data/content.js?v=2"></script>
+  <script src="assets/data/content.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.0/dist/aos.js"></script>
-  <script src="assets/js/app.js?v=2"></script>
-</body>
+  <script src="assets/js/app.js"></script>
+</body>t
 
 </html>

@@ -22,7 +22,10 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/aos@2.3.0/dist/aos.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/zahraan-intro.css">
   <link rel="stylesheet" href="../assets/css/utilities.css">
+  <script src="../assets/js/masks.js"></script>
+  <script src="../assets/js/zahraan-intro.js" data-target="[data-ak-logo]" data-base="../assets/images/preloader-images/"></script>
 </head>
 <body>
 <svg class="st-1" width="0" height="0" aria-hidden="true">
@@ -59,7 +62,7 @@
         <a href="https://wa.me/918870073370" target="_blank" rel="noopener" class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20"><use href="#i-wa"/></svg></a>
         <nav><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="spice-map.html">Spice Map</a><a href="about.html" class="on">Our Story</a><a href="visit.html">Visit</a></nav>
         <a class="logo" href="../index.html" aria-label="Zahraan home"><img data-ak-logo src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"></a>
-        <div class="act"><button class="btn btn--sm bag-btn" id="bagBtn" data-open="bag" aria-label="Your order"><svg width="16" height="16"><use href="#i-bag"/></svg> Order <span class="bag-cnt" id="bagCount">0</span></button><button class="btn btn--line btn--sm" data-open="reserve">Book a table</button><a href="tel:+918870073370" class="btn btn--sm js-call">Call us</a><a href="tel:+918870073370" class="icon-btn call js-call" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
+        <div class="act"><button class="icon-btn fav-nav-btn" id="favBtn" data-open="favs" aria-label="Favorites"><svg width="18" height="18"><use href="#i-heart"/></svg><span class="fav-cnt" id="favCount">0</span></button><button class="btn btn--sm bag-btn" id="bagBtn" data-open="bag" aria-label="Your order"><svg width="16" height="16"><use href="#i-bag"/></svg> Order <span class="bag-cnt" id="bagCount">0</span></button><button class="btn btn--line btn--sm" data-open="reserve">Book a table</button><a href="tel:+918870073370" class="btn btn--sm js-call">Call us</a><a href="tel:+918870073370" class="icon-btn call js-call" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
       </div>
     </div>
   </div>
@@ -68,45 +71,44 @@
 <i class="sprog" id="sprog" aria-hidden="true"></i>
 <main id="main">
 <section class="sec story" id="story" data-aos="fade-up">
-    <div class="container"><div class="row align-items-center g-4"><div class="col-12 col-lg-7">
-      <p class="kicker fx">About Us · Our Story</p>
-      <h2 class="h2 fx st-6">A Journey of Flavour, <em>Creativity &amp; Hospitality.</em></h2>
-      <p class="fx d-10">What if India's extraordinary culinary heritage could meet the elegance of Persian cuisine, the richness of Arabian traditions and the possibilities of modern food science? An idea born from this curiosity became the inspiration behind <b>ZAHRAAN</b>.</p>
-      <p class="fx st-24">Envisioned as a distinctive culinary destination in Pondicherry, ZAHRAAN brings together three powerful elements: a deep appreciation for food, an entrepreneurial spirit and an enduring passion for hospitality. From the coastal delicacies of Malabar to the bold spices of Chettinadu, and the timeless culinary heritage of Persia and Arabia, we honour the past, celebrate the present and explore the possibilities of tomorrow.</p>
-      <div class="story-pillars fx d-18">
-        <div class="sp-pill"><b>India &amp; Beyond</b><small>Malabar, Chettinadu, Persian &amp; Arabian traditions united under one culinary identity.</small></div>
-        <div class="sp-pill"><b>Tradition Meets Science</b><small>Modern food science deepening flavour, marination, aroma, and sensory balance without losing authenticity.</small></div>
-        <div class="sp-pill"><b>A Place to Belong</b><small>Thoughtful hospitality in Pondicherry where families create traditions and everyday moments become lasting memories.</small></div>
-      </div>
-      <div class="meaning fx d-22"><b>ZAHRAAN</b><span>Where Flavour Meets Passion, Hospitality Becomes an Art.</span></div>
-      <div class="hero-ctas fx d-26"><button class="btn" data-go="founders">Meet the Founders</button><button class="btn btn--line" data-go="menu">See the menu</button></div>
-    </div><div class="col-12 col-lg-5">
-    <div class="art" data-tilt><img src="../assets/images/img/p/story-hand.webp" alt="Zahraan culinary craftsmanship - non-veg hotel in Pondicherry"></div>
+    <div class="container"><div class="row align-items-center g-5"><div class="col-12 col-lg-7 ab-copy" data-aos="fade-right">
+      <p class="kicker">About Us · Our Story</p>
+      <h2 class="h2 story-title">A Journey of Flavour, <em>Creativity &amp; Hospitality.</em></h2>
+      <p>What if India's extraordinary culinary heritage could meet the elegance of Persian cuisine, the richness of Arabian traditions and the possibilities of modern food science?</p>
+      <p>An idea born from this curiosity became the inspiration behind <b>ZAHRAAN</b>.</p>
+      <p>Envisioned as a distinctive culinary destination in Pondicherry, ZAHRAAN brings together three powerful elements: a deep appreciation for food, an entrepreneurial spirit and an enduring passion for hospitality.</p>
+      <p>We believe that food is more than nourishment. It is a reflection of history, geography, culture and identity. Every cuisine carries a story, every ingredient has a purpose and every traditional recipe holds the wisdom of generations.</p>
+      <p>India's culinary landscape is extraordinary in its diversity. From the coastal delicacies of Malabar to the bold spices of Chettinadu, from the richness of traditional South Indian cooking to the distinctive flavours of regional kitchens across the country, every culinary tradition offers something worth discovering.</p>
+      <p>Inspired by these traditions and the timeless culinary heritage of Persia and Arabia, ZAHRAAN seeks to bring diverse food cultures together under one distinctive culinary identity.</p>
+      <div class="ab-quote">Our philosophy is simple: honour the past, celebrate the present and explore the possibilities of tomorrow.</div>
+      <div class="hero-ctas"><button class="btn" data-go="founders">Meet the Founders</button><button class="btn btn--line" data-go="menu">See the menu</button></div>
+    </div><div class="col-12 col-lg-5" data-aos="zoom-in" data-aos-delay="150">
+    <div class="art"><img src="../assets/images/img/journey/zahraan-ready-to-serve.jpg" alt="Zahraan Indian Persian Arabian feast - non-veg hotel in Pondicherry"></div>
     </div></div></div>
   </section>
 
 <section class="sec founders" id="founders" data-aos="fade-up">
     <div class="container">
       <div class="row"><div class="col-12">
-        <div class="founders-hd">
-          <p class="kicker fx">Three Founders · One Shared Vision</p>
-          <h2 class="h2 fx st-6">Where Business Vision Meets <em>Scientific Understanding.</em></h2>
-          <p class="lede fx st-25">Behind ZAHRAAN are three individuals united by a shared ambition to create an enduring culinary and hospitality destination.</p>
+        <div class="founders-hd" data-aos="fade-up">
+          <p class="kicker">Three Founders. One Shared Vision.</p>
+          <h2 class="h2 st-6">Where Business Vision Meets <em>Scientific Understanding.</em></h2>
+          <p class="lede">Behind every meaningful venture lies a vision, and behind ZAHRAAN are three individuals united by a shared ambition to create something enduring.</p>
         </div>
       </div></div>
       <div class="row g-4 founders-grid-bs">
         <div class="col-12 col-md-4">
-          <article class="founder-card fx" data-aos="fade-up" data-aos-delay="50">
+          <article class="founder-card" data-aos="fade-right" data-aos-duration="1100" data-aos-delay="0">
             <div class="founder-arch">
               <img src="../assets/images/img/hotel-images/hotel-images_12.webp" alt="Mohammed Raffic - Founder, Zahraan non-veg hotel in Pondicherry" loading="lazy">
             </div>
             <span class="founder-role">Entrepreneurship &amp; Business Vision</span>
             <h3>Mohammed Raffic</h3>
-            <p>Bringing decades of entrepreneurial experience and business acumen, Mohammed Raffic contributes the commercial vision and leadership that form an essential part of ZAHRAAN's foundation — reflecting a commitment to sustainable growth, quality and long-term value creation.</p>
+            <p>Bringing decades of entrepreneurial experience and business acumen, Mohammed Raffic contributes the commercial vision and leadership that form an essential part of ZAHRAAN's foundation. His experience in building and managing business ventures reflects a commitment to sustainable growth, quality and long-term value creation.</p>
           </article>
         </div>
         <div class="col-12 col-md-4">
-          <article class="founder-card fx" data-aos="fade-up" data-aos-delay="150">
+          <article class="founder-card" data-aos="fade-right" data-aos-duration="1100" data-aos-delay="350">
             <div class="founder-arch">
               <img src="../assets/images/img/hotel-images/hotel-images_13.webp" alt="Mohammed Safeek - Founder, Zahraan non-veg hotel in Pondicherry" loading="lazy">
             </div>
@@ -116,14 +118,98 @@
           </article>
         </div>
         <div class="col-12 col-md-4">
-          <article class="founder-card fx" data-aos="fade-up" data-aos-delay="250">
+          <article class="founder-card" data-aos="fade-right" data-aos-duration="1100" data-aos-delay="700">
             <div class="founder-arch">
               <img src="../assets/images/img/hotel-images/hotel-images_14.webp" alt="Mohamed Marzook - Founder, Zahraan non-veg hotel in Pondicherry" loading="lazy">
             </div>
             <span class="founder-role">Food Science &amp; Culinary Innovation</span>
             <h3>Mohamed Marzook</h3>
-            <p>With a Master's degree in Food and Nutritional Science and experience in food quality and R&amp;D, Mohamed Marzook brings a scientific perspective — uniting ingredient composition, sensory balance and processing techniques for consistency and culinary creativity.</p>
+            <p>With a Master's degree in Food and Nutritional Science and professional experience in food quality, research and development, Mohamed Marzook brings a scientific perspective to the culinary vision of ZAHRAAN. His understanding of ingredients, food composition, sensory characteristics, processing techniques and product development contributes to a more considered approach to culinary creativity, consistency and quality.</p>
           </article>
+        </div>
+      </div>
+      <div class="ab-note" data-aos="zoom-in" data-aos-delay="120">
+        <p>Together, their complementary strengths bring entrepreneurship, scientific understanding and hospitality under one vision.</p>
+        <b>Where business vision meets scientific understanding, culinary creativity finds new possibilities.</b>
+      </div>
+    </div>
+  </section>
+
+<section class="ab-sec ab-sec--white" id="heritage">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-5" data-aos="zoom-in">
+          <div class="ab-img">
+            <img src="../assets/images/Food-Menu/Signatures/zahraan-tawa-platter.jpg" alt="Zahraan Tawa Platter - non-veg hotel in Pondicherry" loading="lazy">
+          </div>
+        </div>
+        <div class="col-12 col-lg-7 ab-copy" data-aos="fade-left" data-aos-delay="100">
+          <p class="kicker">Culinary Heritage</p>
+          <h2 class="h2 ab-title">India's Culinary Heritage. <em>The World's Inspiration.</em></h2>
+          <p>India is not defined by a single cuisine. It is a celebration of countless culinary traditions, each shaped by its people, geography, ingredients and generations of knowledge.</p>
+          <p><b>At ZAHRAAN, we celebrate this diversity.</b></p>
+          <p>Our culinary inspiration travels across India's regional kitchens, discovering the coastal flavours of Malabar, the aromatic richness of Chettinadu and the distinctive food cultures that make every region unique.</p>
+          <p>Beyond India's borders, we draw inspiration from the sophistication of Persian cuisine and the generosity of Arabian dining traditions.</p>
+          <p>These influences create opportunities to explore distinctive combinations of flavours, ingredients and culinary techniques while respecting the identity of each cuisine.</p>
+          <p>Our approach is not simply to bring different cuisines together, but to understand what makes each one special.</p>
+          <div class="ab-quote">Every dish has a heritage. Every flavour has a story. Every experience is an opportunity to discover something new.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="ab-sec ab-sec--cream" id="science">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-7 ab-copy" data-aos="fade-right">
+          <p class="kicker">Food Science &amp; Craft</p>
+          <h2 class="h2 ab-title">Where Tradition <em>Meets Science.</em></h2>
+          <p>At ZAHRAAN, we see food as both an art and a science.</p>
+          <p>Behind every exceptional dish lies a delicate relationship between ingredients, temperature, texture, aroma, flavour and technique.</p>
+          <p>Traditional cooking represents generations of culinary knowledge. Modern food science provides the understanding to explore these processes more deeply.</p>
+          <p><b>We bring these perspectives together.</b></p>
+          <p>From ingredient selection and marination to cooking methods, flavour development and sensory balance, we appreciate the importance of understanding every stage of food preparation.</p>
+          <p>Our philosophy is not to replace traditional craftsmanship with scientific experimentation. It is to use knowledge and creativity to appreciate it more deeply.</p>
+          <p>We believe that innovation should never come at the expense of authenticity.</p>
+          <div class="ab-quote">Our ambition is to preserve the soul of traditional cuisine while exploring the science and creativity that make exceptional food possible.</div>
+          <div class="ab-tags">
+            <div class="ab-tag"><b>Ingredients &amp; Marination</b><small>Understanding composition, balance and depth of every spice.</small></div>
+            <div class="ab-tag"><b>Cooking &amp; Technique</b><small>Precision across temperature, texture, aroma and heat.</small></div>
+            <div class="ab-tag"><b>Authentic Innovation</b><small>Creativity that deepens heritage instead of replacing it.</small></div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5" data-aos="zoom-in" data-aos-delay="120">
+          <div class="ab-img">
+            <img src="../assets/images/Food-Menu/Signatures/zahraan-laham-muhammar.jpg" alt="Zahraan Laham Muhammar - non-veg hotel in Pondicherry" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="ab-sec ab-sec--green" id="belong">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-5" data-aos="zoom-in">
+          <div class="ab-img">
+            <img src="../assets/images/img/journey/zahraan-enjoy-your-meal.jpg" alt="Families dining at Zahraan non-veg hotel in Pondicherry" loading="lazy">
+          </div>
+        </div>
+        <div class="col-12 col-lg-7 ab-copy" data-aos="fade-left" data-aos-delay="100">
+          <p class="kicker">Our Hospitality</p>
+          <h2 class="h2 ab-title">More Than a Restaurant. <em>A Place to Belong.</em></h2>
+          <p>Great food brings people to the table. Genuine hospitality gives them a reason to return.</p>
+          <p>At ZAHRAAN, we believe that the true essence of dining extends far beyond what is served.</p>
+          <p>It lives in the warmth of a welcome, the comfort of an atmosphere, the attention behind every detail and the joy of sharing a meal with the people who matter.</p>
+          <p>We envision ZAHRAAN as a place where families create traditions, friendships grow stronger, celebrations become cherished occasions and everyday moments turn into lasting memories.</p>
+          <p>From the ambience and presentation to the attentiveness of our service, every element contributes to an experience shaped by warmth, refinement and thoughtful hospitality.</p>
+          <p>Because for us, hospitality is not simply a service. It is a responsibility, an expression of respect and an art of making people feel at home.</p>
+          <p>As we begin this journey in Pondicherry, our ambition is to build more than a restaurant — a distinctive hospitality brand that celebrates culinary heritage, embraces innovation and brings people together.</p>
+          <div class="ab-quote">ZAHRAAN — Where Flavour Meets Passion, Hospitality Becomes an Art.</div>
+          <div class="ab-signoff">
+            <a class="btn btn--gold" href="menu.html">Explore Our Menu</a>
+            <a class="btn btn--ghost-light" href="visit.html">Visit Us in Pondicherry</a>
+          </div>
         </div>
       </div>
     </div>
@@ -132,10 +218,10 @@
 <footer class="foot">
   <div class="container">
     <div class="row g-4 foot-top">
-      <div class="col-6 col-md-3 fx"><h5>Our Menu</h5><a href="../index.html#specials">Today's Specials</a><a href="menu.html">Full Menu (14 Categories)</a><a href="menu.html#menu-desserts">Desserts &amp; Kunafa</a><a href="menu.html#menu-drinks">Juices &amp; Mojitoes</a><a href="spice-map.html">Spice Map</a></div>
+      <div class="col-6 col-md-3 fx"><h5>Our Menu</h5><a href="../index.html#specials">Signature Dishes</a><a href="menu.html">Full Menu (14 Categories)</a><a href="menu.html#menu-desserts">Desserts &amp; Kunafa</a><a href="menu.html#menu-drinks">Juices &amp; Mojitoes</a><a href="spice-map.html">Spice Map</a></div>
       <div class="col-6 col-md-3 fx d-8"><h5>Order &amp; Events</h5><a data-open="bag">Order on WhatsApp</a><a data-open="reserve">Book a Table</a><a href="about.html">About Us &amp; Founders</a><a href="admin.html">Manage Dishes (Admin)</a></div>
       <div class="col-6 col-md-3 fx d-16"><h5>Locate Us</h5><p class="js-addr">1st Floor, Plot No: 2 &amp; 3, 1st Cross, Nellithope, Anna Nagar, Puducherry, 605005</p><p class="js-today">Monday – Sunday · 11:00 AM – 11:00 PM</p><a href="visit.html">Visit &amp; Hours</a><a class="js-dir" target="_blank" rel="noopener">Get Directions →</a></div>
-      <div class="col-6 col-md-3 fx d-24"><h5>Call Us</h5><a class="js-tel" href="tel:+918870073370">+91 88700 73370</a><a href="mailto:zahraan@gmail.com" class="js-mail">zahraan@gmail.com</a><a class="js-ig st-22" href="https://www.instagram.com/zahraan_pondicherry/" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-ig"/></svg><span data-handle>@zahraan_pondicherry</span></a><a class="st-22" href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-fb"/></svg>Facebook</a><a class="st-22" href="https://wa.me/918870073370" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
+      <div class="col-6 col-md-3 fx d-24"><h5>Call Us</h5><a class="js-tel" href="tel:+918870073370">+91 88700 73370</a><a href="mailto:zahraan@gmail.com" class="js-mail">zahraan@gmail.com</a><h5 class="foot-sub">Stay Connected</h5><div class="foot-social"><a class="fs-btn fs-ig js-ig" href="https://www.instagram.com/zahraan_pondicherry/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="20" height="20"><use href="#i-ig"/></svg></a><a class="fs-btn fs-fb" href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="20" height="20"><use href="#i-fb"/></svg></a><a class="fs-btn fs-wa" href="https://wa.me/918870073370" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div></div>
     </div>
     <div class="wordmark fx" id="wordmark" aria-hidden="true">Zahraan</div>
     <div class="foot-bot"><img src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"><span>© <span id="yr"></span> Zahraan · <span data-cms="settings.footerTagline">Every plate, crafted with tradition.</span></span></div>
@@ -153,9 +239,9 @@
 
 <div class="mpage" id="mpage" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
   <div class="mp-top">
-    <div class="st-23"><button class="mp-back" data-mp-close><svg width="18" height="18"><use href="#i-arrow"/></svg><span>All menus</span></button><a href="https://wa.me/918870073370" target="_blank" rel="noopener" class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
-    <img class="mp-logo" src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan" data-mp-close>
-    <div class="st-23"><button class="icon-btn bag-btn" id="mpBag" data-open="bag" aria-label="Your order"><svg width="18" height="18"><use href="#i-bag"/></svg><span class="bag-cnt" id="bagCount2">0</span></button><a href="tel:+918870073370" class="icon-btn js-call" id="mpCall" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
+    <div class="st-23"><button class="mp-back" data-mp-close><svg width="18" height="18"><use href="#i-arrow"/></svg><span>All menus</span></button><nav class="mp-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="spice-map.html">Spice Map</a><a href="about.html" class="on">Our Story</a><a href="visit.html">Visit</a></nav><a href="https://wa.me/918870073370" target="_blank" rel="noopener" class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
+    <img class="mp-logo" src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry" data-mp-close>
+    <div class="st-23"><button class="icon-btn fav-nav-btn" id="mpFav" data-open="favs" aria-label="Favorites"><svg width="18" height="18"><use href="#i-heart"/></svg><span class="fav-cnt" id="favCount2">0</span></button><button class="icon-btn bag-btn" id="mpBag" data-open="bag" aria-label="Your order"><svg width="18" height="18"><use href="#i-bag"/></svg><span class="bag-cnt" id="bagCount2">0</span></button><a href="tel:+918870073370" class="icon-btn js-call" id="mpCall" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
   </div>
   <div id="mpView"></div>
 </div>

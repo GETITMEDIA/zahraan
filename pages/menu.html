@@ -22,7 +22,10 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/aos@2.3.0/dist/aos.css">
 <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/zahraan-intro.css">
   <link rel="stylesheet" href="../assets/css/utilities.css">
+  <script src="../assets/js/masks.js"></script>
+  <script src="../assets/js/zahraan-intro.js" data-target="[data-ak-logo]" data-base="../assets/images/preloader-images/"></script>
 </head>
 <body>
 <svg class="st-1" width="0" height="0" aria-hidden="true">
@@ -59,7 +62,7 @@
         <a href="https://wa.me/918870073370" target="_blank" rel="noopener" class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20"><use href="#i-wa"/></svg></a>
         <nav><a href="../index.html">Home</a><a href="menu.html" class="on">Menu</a><a href="spice-map.html">Spice Map</a><a href="about.html">Our Story</a><a href="visit.html">Visit</a></nav>
         <a class="logo" href="../index.html" aria-label="Zahraan home"><img data-ak-logo src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"></a>
-        <div class="act"><button class="btn btn--sm bag-btn" id="bagBtn" data-open="bag" aria-label="Your order"><svg width="16" height="16"><use href="#i-bag"/></svg> Order <span class="bag-cnt" id="bagCount">0</span></button><button class="btn btn--line btn--sm" data-open="reserve">Book a table</button><a href="tel:+918870073370" class="btn btn--sm js-call">Call us</a><a href="tel:+918870073370" class="icon-btn call js-call" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
+        <div class="act"><button class="icon-btn fav-nav-btn" id="favBtn" data-open="favs" aria-label="Favorites"><svg width="18" height="18"><use href="#i-heart"/></svg><span class="fav-cnt" id="favCount">0</span></button><button class="btn btn--sm bag-btn" id="bagBtn" data-open="bag" aria-label="Your order"><svg width="16" height="16"><use href="#i-bag"/></svg> Order <span class="bag-cnt" id="bagCount">0</span></button><button class="btn btn--line btn--sm" data-open="reserve">Book a table</button><a href="tel:+918870073370" class="btn btn--sm js-call">Call us</a><a href="tel:+918870073370" class="icon-btn call js-call" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
       </div>
     </div>
   </div>
@@ -69,9 +72,9 @@
 <main id="main">
 <section class="sec menu" id="menu" data-aos="fade-up">
     <div class="container"><div class="row"><div class="col-12">
-    <div class="text-center mb-4"><p class="kicker fx"><span data-cms="home.menu.kicker">The menu</span> · <span id="itemCount">83</span> dishes</p><h2 class="h2 fx st-6" data-cms="home.menu.title">Your taste buds <em>will travel.</em></h2><p class="lede fx st-7" data-cms="home.menu.lede">From sizzling starters and charcoal-grilled Al-Faham to slow-cooked biriyanis, coastal seafood, fresh juices, mojitoes &amp; Kunafa — open 11 AM to 11 PM daily. Pick a category to explore.</p></div>
-    <div class="msearch fx st-8"><label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search all 83 dishes: dosa, biryani, vegan…" autocomplete="off" aria-label="Search the menu"></label><div class="sres" id="sres"></div></div>
-    <button class="vegan-band fx" data-go="cat-vegan" id="veganBand"><span class="vb-ic"><svg width="26" height="26"><use href="#i-leaf"/></svg></span><span class="vb-t"><small data-cms="home.menu.veganLabel">Vegan at Zahraan</small><b><span id="veganN">32</span> <span data-cms="home.menu.veganTitle">vegan dishes, including fresh pressed juices and virgin mojitoes</span></b><em data-cms="home.menu.veganText">Made with oat milk and coconut oil. No dairy, no ghee.</em></span><span class="vb-pics"><img src="../assets/images/Food-Menu/juice/zahraan-mango-juice.png" alt="Mango Juice - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.0" data-w="200"><img src="../assets/images/Food-Menu/mojito/zahraan-lemon-mojito.png" alt="Lemon Mojito - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.1" data-w="200"></span><span class="vb-go">See the vegan menu <svg width="16" height="16"><use href="#i-arrow"/></svg></span></button>
+    <div class="sec-hd mb-4"><div><p class="kicker fx"><span data-cms="home.menu.kicker">The menu</span> · <span id="itemCount">147</span> dishes</p><h2 class="h2 fx st-6" data-cms="home.menu.title" data-aos="fade-right">Your taste buds <em>will travel.</em></h2></div><p class="lede fx" data-cms="home.menu.lede" data-aos="fade-left" data-aos-delay="100">From sizzling starters and charcoal-grilled Al-Faham to slow-cooked biriyanis, coastal seafood, fresh juices, mojitoes &amp; Kunafa — open 11 AM to 11 PM daily. Pick a category to explore.</p></div>
+    <div class="msearch fx st-8" data-aos="zoom-in" data-aos-delay="80"><label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search all 83 dishes: dosa, biryani, vegan…" autocomplete="off" aria-label="Search the menu"></label><div class="sres" id="sres"></div></div>
+    <button class="vegan-band fx" data-go="cat-vegan" id="veganBand" data-aos="fade-left" data-aos-delay="120"><span class="vb-ic"><svg width="26" height="26"><use href="#i-leaf"/></svg></span><span class="vb-t"><small data-cms="home.menu.veganLabel">Vegan at Zahraan</small><b><span id="veganN">32</span> <span data-cms="home.menu.veganTitle">vegan dishes, including fresh pressed juices and virgin mojitoes</span></b><em data-cms="home.menu.veganText">Made with oat milk and coconut oil. No dairy, no ghee.</em></span><span class="vb-pics"><img src="../assets/images/Food-Menu/juice/zahraan-mango-juice.png" alt="Mango Juice - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.0" data-w="200"><img src="../assets/images/Food-Menu/mojito/zahraan-lemon-mojito.png" alt="Lemon Mojito - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.1" data-w="200"></span><span class="vb-go">See the vegan menu <svg width="16" height="16"><use href="#i-arrow"/></svg></span></button>
     <div class="day" id="day"></div>
     </div></div></div>
   </section>
@@ -80,8 +83,10 @@
   <section class="sec st-28" id="full-menu">
     <div class="container">
       <div class="row"><div class="col-12">
-        <p class="kicker">Complete Restaurant Menu</p>
-        <h2 class="h2 st-29">All Categories &amp; <em>Dishes</em></h2>
+        <div class="fm-top">
+          <p class="kicker">Complete Restaurant Menu</p>
+          <h2 class="h2 st-29">All Categories &amp; <em>Dishes</em></h2>
+        </div>
         <div class="fm-cats" id="fullMenuCats"></div>
         <div id="fullMenuList"></div>
       </div></div>
@@ -91,10 +96,10 @@
 <footer class="foot">
   <div class="container">
     <div class="row g-4 foot-top">
-      <div class="col-6 col-md-3 fx"><h5>Our Menu</h5><a href="../index.html#specials">Today's Specials</a><a href="menu.html">Full Menu (14 Categories)</a><a href="menu.html#menu-desserts">Desserts &amp; Kunafa</a><a href="menu.html#menu-drinks">Juices &amp; Mojitoes</a><a href="spice-map.html">Spice Map</a></div>
+      <div class="col-6 col-md-3 fx"><h5>Our Menu</h5><a href="../index.html#specials">Signature Dishes</a><a href="menu.html">Full Menu (14 Categories)</a><a href="menu.html#menu-desserts">Desserts &amp; Kunafa</a><a href="menu.html#menu-drinks">Juices &amp; Mojitoes</a><a href="spice-map.html">Spice Map</a></div>
       <div class="col-6 col-md-3 fx d-8"><h5>Order &amp; Events</h5><a data-open="bag">Order on WhatsApp</a><a data-open="reserve">Book a Table</a><a href="about.html">About Us &amp; Founders</a><a href="admin.html">Manage Dishes (Admin)</a></div>
       <div class="col-6 col-md-3 fx d-16"><h5>Locate Us</h5><p class="js-addr">1st Floor, Plot No: 2 &amp; 3, 1st Cross, Nellithope, Anna Nagar, Puducherry, 605005</p><p class="js-today">Monday – Sunday · 11:00 AM – 11:00 PM</p><a href="visit.html">Visit &amp; Hours</a><a class="js-dir" target="_blank" rel="noopener">Get Directions →</a></div>
-      <div class="col-6 col-md-3 fx d-24"><h5>Call Us</h5><a class="js-tel" href="tel:+918870073370">+91 88700 73370</a><a href="mailto:zahraan@gmail.com" class="js-mail">zahraan@gmail.com</a><a class="js-ig st-22" href="https://www.instagram.com/zahraan_pondicherry/" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-ig"/></svg><span data-handle>@zahraan_pondicherry</span></a><a class="st-22" href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-fb"/></svg>Facebook</a><a class="st-22" href="https://wa.me/918870073370" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-wa"/></svg>WhatsApp Us</a></div>
+      <div class="col-6 col-md-3 fx d-24"><h5>Call Us</h5><a class="js-tel" href="tel:+918870073370">+91 88700 73370</a><a href="mailto:zahraan@gmail.com" class="js-mail">zahraan@gmail.com</a><h5 class="foot-sub">Stay Connected</h5><div class="foot-social"><a class="fs-btn fs-ig js-ig" href="https://www.instagram.com/zahraan_pondicherry/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="20" height="20"><use href="#i-ig"/></svg></a><a class="fs-btn fs-fb" href="https://www.facebook.com/profile.php?id=61597685755601" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="20" height="20"><use href="#i-fb"/></svg></a><a class="fs-btn fs-wa" href="https://wa.me/918870073370" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div></div>
     </div>
     <div class="wordmark fx" id="wordmark" aria-hidden="true">Zahraan</div>
     <div class="foot-bot"><img src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"><span>© <span id="yr"></span> Zahraan · <span data-cms="settings.footerTagline">Every plate, crafted with tradition.</span></span></div>
@@ -112,9 +117,9 @@
 
 <div class="mpage" id="mpage" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
   <div class="mp-top">
-    <div class="st-23"><button class="mp-back" data-mp-close><svg width="18" height="18"><use href="#i-arrow"/></svg><span>All menus</span></button><a href="https://wa.me/918870073370" target="_blank" rel="noopener" class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
+    <div class="st-23"><button class="mp-back" data-mp-close><svg width="18" height="18"><use href="#i-arrow"/></svg><span>All menus</span></button><nav class="mp-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="menu.html" class="on">Menu</a><a href="spice-map.html">Spice Map</a><a href="about.html">Our Story</a><a href="visit.html">Visit</a></nav><a href="https://wa.me/918870073370" target="_blank" rel="noopener" class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
     <img class="mp-logo" src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry" data-mp-close>
-    <div class="st-23"><button class="icon-btn bag-btn" id="mpBag" data-open="bag" aria-label="Your order"><svg width="18" height="18"><use href="#i-bag"/></svg><span class="bag-cnt" id="bagCount2">0</span></button><a href="tel:+918870073370" class="icon-btn js-call" id="mpCall" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
+    <div class="st-23"><button class="icon-btn fav-nav-btn" id="mpFav" data-open="favs" aria-label="Favorites"><svg width="18" height="18"><use href="#i-heart"/></svg><span class="fav-cnt" id="favCount2">0</span></button><button class="icon-btn bag-btn" id="mpBag" data-open="bag" aria-label="Your order"><svg width="18" height="18"><use href="#i-bag"/></svg><span class="bag-cnt" id="bagCount2">0</span></button><a href="tel:+918870073370" class="icon-btn js-call" id="mpCall" aria-label="Call Zahraan"><svg width="20" height="20"><use href="#i-phone"/></svg></a></div>
   </div>
   <div id="mpView"></div>
 </div>

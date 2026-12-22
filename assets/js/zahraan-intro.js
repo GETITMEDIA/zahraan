@@ -1,24 +1,26 @@
 /*
- * Zahraan logo intro — "Every plate, from its own home" (storyboard A3), all in gold. 5.5 s; the site is usable from 4.7 s.
- *
- * On a gold ground, soft golden memories of India come up one place at a time (Hyderabad, Mysuru, Madurai, Kerala), each
- * giving up its dish, then a memory of America where Butter Chicken and Gulab Jamun join. Every plate floats to its seat at
- * one round table; a gold ring draws round it, the name rises, the ring becomes the line under KITCHEN, a light passes
- * across the logo, and an Indian arch opens into the website.
- *
- *   <link rel="stylesheet" href="intro/zahraan-intro.css">
- *   <script src="intro/zahraan-intro.js" data-target="[data-ak-logo]" data-base="intro/img/"></script>   (in <head>)
- *
- * URL helpers: ?nointro, ?intro, ?t=2.4 (freeze), ?speed=0.5, ?pace=7 (whole intro in 7 s), ?plain
- */
+* Zahraan logo intro — "Every plate, from its own home" (storyboard A3), all in gold. 5.5 s; the site is usable from 4.7 s.
+*
+* On a gold ground, soft golden memories of India come up one place at a time (Hyderabad, Mysuru, Madurai, Kerala), each
+* giving up its dish, then a memory of America where Butter Chicken and Gulab Jamun join. Every plate floats to its seat at
+* one round table; a gold ring draws round it, the name rises, the ring becomes the line under KITCHEN, a light passes
+* across the logo, and an Indian arch opens into the website.
+*
+*   <link rel="stylesheet" href="intro/zahraan-intro.css">
+*   <script src="intro/zahraan-intro.js" data-target="[data-ak-logo]" data-base="intro/img/"></script>   (in <head>)
+*
+* URL helpers: ?nointro, ?intro, ?t=2.4 (freeze), ?speed=0.5, ?pace=7 (whole intro in 7 s), ?plain
+*/
 (function () {
   'use strict';
 
   var TOTAL = 5.7, OPEN = 4.9;
   var script = document.currentScript;
+  var ROOT_PFX = /\/pages\/[^/]+$/i.test(location.pathname.replace(/\\/g, '/')) ? '../' : '';
+  var resolveAsset = function (p) { return /^(https?:|data:|\/|\.\.\/)/.test(p) ? p : ROOT_PFX + p; };
   var CFG = {
     target: (script && script.getAttribute('data-target')) || '[data-ak-logo]',
-    base: (script && script.getAttribute('data-base')) || 'assets/images/preloader-images/',
+    base: (script && script.getAttribute('data-base')) || (ROOT_PFX + 'assets/images/preloader-images/'),
   };
   var Q = new URLSearchParams(location.search);
   var COVER = '#dcae55', RING = '#b07f25', INK = '#173212', ARCH = [143, 100, 32];
@@ -26,29 +28,31 @@
   // ---- memories: all in the middle, behind the table; w = width as a share of the window (landscape) or phone column ----
   var MEMS = [
     { src: 'in_charminar', mask: 1, lb: 'SOUTH INDIAN', at: .05, end: 1.0, wL: .40, wP: 1.1 },
-    { src: 'in_mysore',    mask: 2, lb: 'NORTH INDIAN', at: .85, end: 1.4, wL: .60, wP: 1.5 },
-    { src: 'in_madurai',   mask: 3, lb: 'TURKISH',      at: 1.2, end: 2.0, wL: .34, wP: .95 },
-    { src: 'in_kerala',    mask: 4, lb: 'SEA FOOD',     at: 1.8, end: 2.3, wL: .60, wP: 1.5 },
-    { src: 'us_liberty',   mask: 5, lb: 'PUDUCHERRY',   at: 2.1, end: 3.2, wL: .34, wP: .95 },
+    { src: 'in_mysore', mask: 2, lb: 'NORTH INDIAN', at: .85, end: 1.4, wL: .60, wP: 1.5 },
+    { src: 'in_madurai', mask: 3, lb: 'TURKISH', at: 1.2, end: 2.0, wL: .34, wP: .95 },
+    { src: 'in_kerala', mask: 4, lb: 'SEA FOOD', at: 1.8, end: 2.3, wL: .60, wP: 1.5 },
+    { src: 'us_liberty', mask: 5, lb: 'PUDUCHERRY', at: 2.1, end: 3.2, wL: .34, wP: .95 },
   ];
-  var ASPECT = { biryani: 1.049, dosa: 0.9867, idli: 0.9933, butter: 1.0638, gongura: 1.0619, coffee: 0.9817, fish: 1.0417, jamun: 0.9767, breads: 0.9867,
-    in_charminar: 0.8, in_kerala: 1.4876, in_madurai: 0.6723, in_mysore: 1.4876, us_liberty: 0.6723 };
+  var ASPECT = {
+    south: 1.049, north: 1.049, arabian: 1.049, turkish: 1.049, soups: 1.049, desserts: 1.049, seafood: 1.049,
+    in_charminar: 0.8, in_kerala: 1.4876, in_madurai: 0.6723, in_mysore: 1.4876, us_liberty: 0.6723
+  };
   // one rhythm: every plate rises in the middle, out of its memory, then takes the next seat clockwise from 12 o'clock
   var DISHES = [
-    { id: 'idli',    name: 'SOUTH INDIAN' },
-    { id: 'butter',  name: 'NORTH INDIAN' },
-    { id: 'biryani', name: 'ARABIAN' },
-    { id: 'gongura', name: 'TURKISH' },
-    { id: 'fish',    name: 'CONTINENTAL' },
-    { id: 'coffee',  name: 'AMERICAN' },
-    { id: 'dosa',    name: 'PAN INDIA' },
-    { id: 'jamun',   name: 'DESSERTS' },
-    { id: 'breads',  name: 'BREADS', img: 'assets/images/preloader-images/d/dosa.webp' },
+    { id: 'south', name: 'SOUTH INDIAN', img: 'assets/images/preloader-images/d/new/zahraan-south-indian-biriyani.webp' },
+    { id: 'north', name: 'NORTH INDIAN', img: 'assets/images/preloader-images/d/new/zahraan-north-indian-dal-tadka.webp' },
+    { id: 'arabian', name: 'ARABIAN', img: 'assets/images/preloader-images/d/new/zahraan-arabian-bukhari-rice.webp' },
+    { id: 'turkish', name: 'TURKISH', img: 'assets/images/preloader-images/d/new/zahraan-turkish-kunafa.webp' },
+    { id: 'soups', name: 'SOUPS', img: 'assets/images/preloader-images/d/new/zahraan-soups.webp' },
+    { id: 'desserts', name: 'DESSERTS', img: 'assets/images/preloader-images/d/new/zahraan-desserts-ice-cream.webp' },
+    { id: 'seafood', name: 'SEA FOOD', img: 'assets/images/preloader-images/d/new/zahraan-seafood-grilled-fish.webp' },
   ];
   var FIRST = .45, BEAT = .26, RISE = .28, FLOAT = .40, SEAT_W = .106;
   DISHES.forEach(function (d, j) { d.at = FIRST + j * BEAT; d.seated = d.at + RISE + FLOAT; });
-  var T = { ring: [3.15, 3.5], leaf: [3.25, 3.5], widen: [3.45, 3.85], logo: [3.5, 4.0], kitchen: [3.95, 4.4], swoosh: [3.97, 4.47],
-    unroll: [3.95, 4.45], drift: [3.95, 4.55], shine: [4.45, 4.87], turn: [3.2, 4.6] };
+  var T = {
+    ring: [3.15, 3.5], leaf: [3.25, 3.5], widen: [3.45, 3.85], logo: [3.5, 4.0], kitchen: [3.95, 4.4], swoosh: [3.97, 4.47],
+    unroll: [3.95, 4.45], drift: [3.95, 4.55], shine: [4.45, 4.87], turn: [3.2, 4.6]
+  };
   var LOGO_AR = 1280 / 546;
   var LEAF = { x: 0.234375, y: 0.344322, w: 0.121875, h: 0.212454 };
   var CUT_A = 'inset(0 0 33.25% 0)', K_TOP = 56.14, K_BOT = 27.39;
@@ -101,19 +105,19 @@
       return { m: m, e: e, lb: lb };
     });
     this.dishes = DISHES.map(function (d, j) {
-      var e = el('div', 'ak-el ak-dish', root); var im = img((d.img ? (/^assets\//.test(d.img) ? d.img : 'assets/images/' + d.img) : (B + 'd/' + d.id + '.webp')), e);
+      var e = el('div', 'ak-el ak-dish', root); var im = img((d.img ? resolveAsset(/^assets\//.test(d.img) ? d.img : 'assets/images/' + d.img) : (B + 'd/' + d.id + '.webp')), e);
       var lb = el('div', 'ak-seatlb', root); lb.textContent = d.name;
       return { d: d, e: e, im: im, j: j, lb: lb };
     });
     var lg = this.logo = el('div', 'ak-el ak-logo', root);
     var a = el('div', 'ak-cut', lg);
-    this.logoIn = el('div', '', a); img('assets/images/img/logo/zahraan-logo.png', this.logoIn);
+    this.logoIn = el('div', '', a); img(resolveAsset('assets/images/img/logo/zahraan-logo.png'), this.logoIn);
     this.kCut = el('div', 'ak-cut', lg); this.kCut.style.display = 'none';
     this.kIn = el('div', '', this.kCut);
     this.sw = el('div', 'ak-swoosh', lg); this.sw.style.display = 'none';
     this.shineHalo = el('div', 'ak-shine-halo', lg);
     this.shineWrap = el('div', 'ak-shine', this.shineHalo);
-    if (location.protocol !== 'file:') { this.shineWrap.style.webkitMaskImage = this.shineWrap.style.maskImage = 'url(assets/images/img/logo/zahraan-logo.png)'; }
+    if (location.protocol !== 'file:') { this.shineWrap.style.webkitMaskImage = this.shineWrap.style.maskImage = 'url(' + resolveAsset('assets/images/img/logo/zahraan-logo.png') + ')'; }
     this.shine = el('i', '', this.shineWrap);
     this.leaf = el('div', 'ak-el ak-leaf', root); this.leaf.style.display = 'none';
     document.body.appendChild(root);
@@ -132,9 +136,9 @@
   };
 
   Intro.prototype.urls = function () {
-    var B = CFG.base, u = ['assets/images/img/logo/zahraan-logo.png'];
+    var B = CFG.base, u = [resolveAsset('assets/images/img/logo/zahraan-logo.png')];
     MEMS.forEach(function (m) { u.push(B + 'p/' + m.src + '.webp'); });
-    DISHES.forEach(function (d) { u.push(d.img || (B + 'd/' + d.id + '.webp')); });
+    DISHES.forEach(function (d) { u.push(d.img ? resolveAsset(d.img) : (B + 'd/' + d.id + '.webp')); });
     return u;
   };
 
@@ -227,10 +231,10 @@
     var ta = prog(t, .05, .4) * (1 - prog(t, T.ring[0], T.ring[1] + .1));
     if (ta > 0) {
       ctx.beginPath(); ctx.arc(C.x, C.y, S.R, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(140,96,30,' + (.28 * ta).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke();
-      for (var j = 0; j < 8; j++) {
+      for (var j = 0; j < DISHES.length; j++) {
         var ma = prog(t, .08 + j * .045, .22 + j * .045) * (1 - prog(t, DISHES[j].seated - .12, DISHES[j].seated)) * ta;
         if (ma <= 0) continue;
-        var an = (-90 + j * 45) * D2R, mx = C.x + Math.cos(an) * S.R, my = C.y + Math.sin(an) * S.R;
+        var an = (-90 + j * (360 / DISHES.length)) * D2R, mx = C.x + Math.cos(an) * S.R, my = C.y + Math.sin(an) * S.R;
         ctx.beginPath(); ctx.arc(mx, my, Math.max(3, S.seatW * .045), 0, Math.PI * 2); ctx.fillStyle = 'rgba(120,80,22,' + (.75 * ma).toFixed(3) + ')'; ctx.fill();
         ctx.beginPath(); ctx.arc(mx, my, S.seatW * .5, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(140,96,30,' + (.35 * ma).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke();
       }
@@ -401,7 +405,7 @@
   function shouldSkip() {
     if (Q.has('nointro') || Q.has('table') || Q.has('counter')) return true;
     if (Q.has('intro') || Q.has('t')) return false;
-    try { var n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'back_forward') return true; } catch (e) {}
+    try { var n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'back_forward') return true; } catch (e) { }
     return false;
   }
   var intro = null;
@@ -440,7 +444,7 @@
     try {
       var head = document.head || document.getElementsByTagName('head')[0];
       Intro.prototype.urls().forEach(function (u) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = u; head.appendChild(l); });
-    } catch (e) {}
+    } catch (e) { }
   }
   window.ZahraanIntro = {
     play: play,
