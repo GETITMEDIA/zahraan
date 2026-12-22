@@ -3822,7 +3822,7 @@ textarea.note:focus {
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px;
-  padding: 22px 0 110px;
+  padding: 22px 0 28px;
   border-top: 1px solid #1d2a1c;
   font-size: 13px;
 }
@@ -4043,6 +4043,7 @@ textarea.note:focus {
     flex-direction: column;
     align-items: center;
     text-align: center;
+    padding-bottom: 96px;
   }
 }
 
@@ -10846,10 +10847,11 @@ body {
   max-width: 720px;
   margin-left: auto;
   margin-right: auto;
-  padding: 22px 28px;
+  padding: 24px 30px;
   border-radius: 20px;
-  background: var(--cream);
-  border: 1px solid var(--line);
+  background: #fff;
+  border: 2px dashed var(--gold);
+  box-shadow: 0 14px 30px -22px rgba(11, 51, 29, .22);
 }
 
 .ab-note p {

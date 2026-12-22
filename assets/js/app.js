@@ -82,7 +82,7 @@
           lenis.on('scroll', window.ScrollTrigger.update);
           window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
           window.gsap.ticker.lagSmoothing(0);
-          window.gsap.utils.toArray('#story .art, #banquet .bq-pic, #mapArt').forEach(function (el) {
+          window.gsap.utils.toArray('#story .art, #banquet .bq-pic').forEach(function (el) {
             window.gsap.to(el, {
               yPercent: -6,
               ease: 'none',
@@ -868,13 +868,22 @@
     function renderMap() {
       var art = $('#mapArt'), L = ''; if (!art) return;
       $$('.pin, .plbl', art).forEach(function (e) { e.remove(); });
-      PLACES.forEach(function (p, i) {
-        var x = (p[2] - 68.1) / 29.3 * 100 * .96 + 2, y = (37.1 - p[1]) / 29.1 * 100 * .97 + 1.5, it = BYIMG[p[3]];
-        var pin = document.createElement('button'); pin.className = 'pin' + (i === placeOn ? ' on' : ''); pin.style.left = x + '%'; pin.style.top = y + '%'; pin.dataset.place = i; pin.setAttribute('aria-label', p[0]); art.appendChild(pin);
-        var lx = p[4] === 'L' ? -14 : 114;
-        var lb = document.createElement('button'); lb.className = 'plbl' + (i === placeOn ? ' on' : ''); lb.style.left = lx + '%'; lb.style.top = y + '%'; lb.dataset.place = i;
+      var pts = PLACES.map(function (p, i) {
+        var x = (p[2] - 68.1) / 29.3 * 100 * .96 + 2, y = (37.1 - p[1]) / 29.1 * 100 * .97 + 1.5;
+        return { p: p, i: i, x: x, y: y, ly: y, lx: p[4] === 'L' ? -14 : 114, onMap: x >= 0 && x <= 100 };
+      });
+      ['L', 'R'].forEach(function (side) {
+        var grp = pts.filter(function (o) { return o.p[4] === side; }).sort(function (a, b) { return a.ly - b.ly; });
+        for (var j = 1; j < grp.length; j++) { if (grp[j].ly - grp[j - 1].ly < 11) grp[j].ly = grp[j - 1].ly + 11; }
+      });
+      pts.forEach(function (o) {
+        var p = o.p, i = o.i, x = o.x, y = o.y, lx = o.lx, ly = o.ly, it = BYIMG[p[3]];
+        if (o.onMap) {
+          var pin = document.createElement('button'); pin.className = 'pin' + (i === placeOn ? ' on' : ''); pin.style.left = x + '%'; pin.style.top = y + '%'; pin.dataset.place = i; pin.setAttribute('aria-label', p[0]); art.appendChild(pin);
+          L += '<path d="M' + x + ' ' + y + ' L ' + (p[4] === 'L' ? lx + 8 : lx - 8) + ' ' + ly + '" stroke="' + (i === placeOn ? '#e4bb67' : 'rgba(228,187,103,.5)') + '" stroke-width="' + (i === placeOn ? 2 : 1.2) + '" vector-effect="non-scaling-stroke" fill="none"/>';
+        }
+        var lb = document.createElement('button'); lb.className = 'plbl' + (i === placeOn ? ' on' : ''); lb.style.left = lx + '%'; lb.style.top = ly + '%'; lb.dataset.place = i;
         lb.innerHTML = '<small>' + p[0] + '</small>' + esc(it ? shortName(it.name) : ''); art.appendChild(lb);
-        L += '<path d="M' + x + ' ' + y + ' L ' + (p[4] === 'L' ? lx + 8 : lx - 8) + ' ' + y + '" stroke="' + (i === placeOn ? '#e4bb67' : 'rgba(228,187,103,.5)') + '" stroke-width="' + (i === placeOn ? 2 : 1.2) + '" vector-effect="non-scaling-stroke" fill="none"/>';
       });
       $('#mapLines').innerHTML = L;
       var mc = $('#mapCities') || (function () { var d = document.createElement('div'); d.className = 'mcities'; d.id = 'mapCities'; art.appendChild(d); return d; })();
