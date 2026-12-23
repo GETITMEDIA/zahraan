@@ -86,7 +86,7 @@ window.SITE_CONTENT = {
       "name": "North Indian",
       "kicker": "Rich gravies & classic curries",
       "blurb": "Punjabi Chicken, Kadai Chicken, Butter Chicken, Paneer Pasanda, and Dal Fry.",
-      "img": "Food-Menu/North Indian/zahraan-butter-chicken.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-butter-chicken.png",
       "pairs": [],
       "alt": "North Indian menu - Zahraan non-veg hotel in Pondicherry"
     },
@@ -110,6 +110,7 @@ window.SITE_CONTENT = {
     },
     {
       "id": "drinks",
+      "showSteam": false,
       "name": "Juices",
       "kicker": "Fresh juices & coolers",
       "blurb": "Fresh pressed juices, Lemon Soda, Mint Lime Soda, and Mint Lime.",
@@ -119,6 +120,7 @@ window.SITE_CONTENT = {
     },
     {
       "id": "mojitoes",
+      "showSteam": false,
       "name": "Mojitoes",
       "kicker": "Chilled virgin mojitoes",
       "blurb": "Lemon, Strawberry, Blue Curacao, Passion Fruit, Green Apple, Lychee, Peach & Chilli Guava.",
@@ -128,6 +130,7 @@ window.SITE_CONTENT = {
     },
     {
       "id": "shakes",
+      "showSteam": false,
       "name": "Milk & Shakes",
       "kicker": "Thick shakes & milk coolers",
       "blurb": "Rose Milk, Ice Cream Shake, Chikku Shake, Dates Shake, Tender Jack, Tender Coconut & Kannur Cocktails.",
@@ -137,6 +140,7 @@ window.SITE_CONTENT = {
     },
     {
       "id": "desserts",
+      "showSteam": false,
       "name": "Desserts",
       "kicker": "Sweet endings & ice creams",
       "blurb": "Darsaan, Elaneer Pudding, Royal Falooda, Kunafa, Gulab Jamun, Paal Banana, and Ice Creams.",
@@ -148,7 +152,7 @@ window.SITE_CONTENT = {
   "home": {
     "banquet": {
       "callButton": "Call to book",
-      "caption": "DÃ©cor styling idea",
+      "caption": "D\u00c3\u00a9cor styling idea",
       "emailButton": "Email us",
       "features": [
         {
@@ -157,7 +161,7 @@ window.SITE_CONTENT = {
         },
         {
           "text": "Flowers, backdrops, lights and table styling, planned with you.",
-          "title": "DÃ©cor services"
+          "title": "D\u00c3\u00a9cor services"
         },
         {
           "text": "Biryani by the tray, curries by the pan, chai for everyone.",
@@ -165,15 +169,15 @@ window.SITE_CONTENT = {
         }
       ],
       "img": "https://cdn.sanity.io/images/zkafsmgg/production/363440f7dee174237cc0dc9c7b2e8025736a7f77-1344x752.webp",
-      "kicker": "Banquet hall Â· dÃ©cor Â· catering",
-      "lede": "Our banquet hall at Nellithope, Anna Nagar, Puducherry is made for birthdays, engagements, baby showers, sangeet nights, poojas and office parties. Zahraan's kitchen caters the food, and our dÃ©cor team dresses the hall for your occasion.",
+      "kicker": "Banquet hall \u00b7 d\u00c3\u00a9cor \u00b7 catering",
+      "lede": "Our banquet hall at Nellithope, Anna Nagar, Puducherry is made for birthdays, engagements, baby showers, sangeet nights, poojas and office parties. Zahraan's kitchen caters the food, and our d\u00c3\u00a9cor team dresses the hall for your occasion.",
       "title": "Celebrate with us. *We cook, we decorate.*"
     },
     "hero": {
       "hint": "Tap any dish on the table",
-      "kicker": "Indian, Persian & Arabian Cuisine Â· Nellithope, Puducherry",
+      "kicker": "Indian, Persian & Arabian Cuisine \u00b7 Nellithope, Puducherry",
       "lede": "Dum biryani sealed and slow-cooked, dosas off a hot tawa, Andhra curries with fresh gongura. Recipes carried from India, cooked fresh here every day in pure ghee.",
-      "orderNote": "Order and pay at the counter Â· Dine in or take away",
+      "orderNote": "Order and pay at the counter \u00b7 Dine in or take away",
       "pieces": [
         {
           "depth": 1,
@@ -270,48 +274,48 @@ window.SITE_CONTENT = {
       "title": "Every plate that\n*tempts your tounge buds*"
     },
     "journey": {
-      "kicker": "Zero Waiting Â· Smart Dine-In",
+      "kicker": "Zero Waiting \u00b7 Smart Dine-In",
       "title": "Order here, enjoy your dish *at our restaurant.*",
-      "lede": "Skip checking the menu card and waiting at the restaurant for your food to cook. Order right here, get your confirmation, and start heading over â€” by the time you arrive, your meal will be hot and ready to serve.",
+      "lede": "Skip checking the menu card and waiting at the restaurant for your food to cook. Order right here, get your confirmation, and start heading over \u2014 by the time you arrive, your meal will be hot and ready to serve.",
       "steps": [
         {
           "img": "img/journey/zahraan-order-here.jpg",
-          "when": "Step 1 Â· On This Site",
+          "when": "Step 1 \u00b7 On This Site",
           "title": "Order Here",
           "text": "Choose your favourite dishes from our menu right here and send your order on WhatsApp.",
           "alt": "Order Here online menu - Zahraan non-veg hotel in Pondicherry"
         },
         {
           "img": "img/journey/zahraan-order-accepted.jpg",
-          "when": "Step 2 Â· Confirmed",
+          "when": "Step 2 \u00b7 Confirmed",
           "title": "Order Accepted",
           "text": "Our restaurant receives your order immediately and confirms it for our kitchen.",
           "alt": "Order Accepted at Zahraan, non-veg hotel in Pondicherry"
         },
         {
           "img": "img/journey/zahraan-order-preparing.jpg",
-          "when": "Step 3 Â· Preparing",
+          "when": "Step 3 \u00b7 Preparing",
           "title": "Your Order is Preparing",
-          "text": "Once you get \"Your order is preparing\", leave from your place â€” we cook it fresh while you travel.",
+          "text": "Once you get \"Your order is preparing\", leave from your place \u2014 we cook it fresh while you travel.",
           "alt": "Your Order is Preparing in the kitchen - Zahraan non-veg hotel in Pondicherry"
         },
         {
           "img": "img/journey/zahraan-cooked-as-you-travel.jpg",
-          "when": "Step 4 Â· On Your Way",
+          "when": "Step 4 \u00b7 On Your Way",
           "title": "Cooked as You Travel",
           "text": "While you head to Zahraan in Nellithope, our chefs finish your meal hot off the tawa and dum.",
           "alt": "Cooked as You Travel biryani and Al-Faham - Zahraan non-veg hotel in Pondicherry"
         },
         {
           "img": "img/journey/zahraan-ready-to-serve.jpg",
-          "when": "Step 5 Â· Zero Waiting",
+          "when": "Step 5 \u00b7 Zero Waiting",
           "title": "Ready to Serve",
-          "text": "By the time you reach our restaurant, your food is hot and ready to serve â€” zero waiting time.",
+          "text": "By the time you reach our restaurant, your food is hot and ready to serve \u2014 zero waiting time.",
           "alt": "Ready to Serve feast - best non-veg hotel in Pondicherry | Zahraan"
         },
         {
           "img": "img/journey/zahraan-enjoy-your-meal.jpg",
-          "when": "Step 6 Â· Enjoy",
+          "when": "Step 6 \u00b7 Enjoy",
           "title": "Enjoy Your Meal",
           "text": "Walk in, take your seat, and enjoy your freshly prepared meal the moment you arrive.",
           "alt": "Enjoy Your Meal with family - Zahraan non-veg hotel in Pondicherry"
@@ -438,7 +442,7 @@ window.SITE_CONTENT = {
     },
     "menu": {
       "kicker": "The menu",
-      "lede": "From sizzling starters and charcoal-grilled Al-Faham to slow-cooked biriyanis, coastal seafood, fresh juices, mojitoes & Kunafa â€” open 11 AM to 11 PM daily. Pick a category to explore.",
+      "lede": "From sizzling starters and charcoal-grilled Al-Faham to slow-cooked biriyanis, coastal seafood, fresh juices, mojitoes & Kunafa \u2014 open 11 AM to 11 PM daily. Pick a category to explore.",
       "moments": [
         {
           "key": "begin",
@@ -518,7 +522,7 @@ window.SITE_CONTENT = {
       "newsletterText": "Hear about the weekend special first, plus new dishes, festival menus and the odd spice story.",
       "newsletterTitle": "We'd love to stay in touch.",
       "note": "Placeholder: reviews will come from your Google or Yelp page. None are made up.",
-      "quote": "â€œYour best Google review will go here, in the guest's own words.â€",
+      "quote": "\u201cYour best Google review will go here, in the guest's own words.\u201d",
       "show": null
     },
     "shop": {
@@ -526,13 +530,13 @@ window.SITE_CONTENT = {
       "hotspots": [
         {
           "dish": "zahraan-ghee-16-oz-jar",
-          "label": "Sowaka Ghee Â· 16 oz",
+          "label": "Sowaka Ghee \u00b7 16 oz",
           "x": 23,
           "y": 63
         },
         {
           "dish": "zahraan-ghee-4-oz-jar",
-          "label": "Sowaka Ghee Â· 4 oz",
+          "label": "Sowaka Ghee \u00b7 4 oz",
           "x": 62,
           "y": 68
         },
@@ -563,7 +567,7 @@ window.SITE_CONTENT = {
     "specials": {
       "kicker": "Our Signatures",
       "title": "Signature *Dishes*",
-      "lede": "Four house specials crafted the Zahraan way â€” Laham Mashwi, Laham Muhammar, Tawa Platter and Mini Platter.",
+      "lede": "Four house specials crafted the Zahraan way \u2014 Laham Mashwi, Laham Muhammar, Tawa Platter and Mini Platter.",
       "dishes": [
         "laham-mashwi",
         "laham-muhammar",
@@ -598,8 +602,8 @@ window.SITE_CONTENT = {
     "story": {
       "img": "https://cdn.sanity.io/images/zkafsmgg/production/05aa3bf53b51a657cca49032a2420ff125e0235b-1100x1100.webp",
       "kicker": "Our story",
-      "meaningText": "*Zahraan* â€” Where Flavour Meets Passion, Hospitality Becomes an Art.",
-      "meaningWord": "à¤†à¤¶à¤¾",
+      "meaningText": "*Zahraan* \u2014 Where Flavour Meets Passion, Hospitality Becomes an Art.",
+      "meaningWord": "\u00e0\u00a4\u2020\u00e0\u00a4\u00b6\u00e0\u00a4\u00be",
       "text": "Zahraan began with recipes carried from home: the biryani of Hyderabad, the gongura of Andhra, the Fresh juices & mojitoes of Madras. For years our family has helped Evergreen celebrate through our family hospitality, and bringing people together has always been at the heart of what we do. Now we're opening a new chapter: authentic, Indian, Persian & Arabian Cuisine at Nellithope, Anna Nagar, Puducherry, a place where good food, family and community come together.",
       "title": "The hope *in every plate.*"
     },
@@ -624,14 +628,14 @@ window.SITE_CONTENT = {
       "banquet": {
         "button": "See the hall",
         "img": "https://cdn.sanity.io/images/zkafsmgg/production/363440f7dee174237cc0dc9c7b2e8025736a7f77-1344x752.webp",
-        "small": "Hall Â· dÃ©cor Â· catering",
+        "small": "Hall \u00b7 d\u00c3\u00a9cor \u00b7 catering",
         "text": "Host your celebration with us; we cook and decorate.",
         "title": "Banquet hall"
       },
       "catering": {
         "button": "Call for catering",
         "img": "https://cdn.sanity.io/images/zkafsmgg/production/7dc364030574fa46a19144fa8a60bb30ac1672a7-701x701.webp",
-        "small": "Offices Â· weddings Â· festivals",
+        "small": "Offices \u00b7 weddings \u00b7 festivals",
         "text": "Call us with the date and headcount; we'll plan the menu with you.",
         "title": "Catering"
       },
@@ -655,7 +659,7 @@ window.SITE_CONTENT = {
       "table": {
         "button": "Book a table",
         "img": "https://cdn.sanity.io/images/zkafsmgg/production/ccc8a61f09ac5b7c0322728e4b10a94749660920-701x704.webp",
-        "small": "Birthdays Â· family dinners",
+        "small": "Birthdays \u00b7 family dinners",
         "text": "Call us, or email the date, time and number of guests.",
         "title": "Book a table"
       },
@@ -1109,8 +1113,8 @@ window.SITE_CONTENT = {
       "cat": "starters",
       "sub": "Starters",
       "name": "Crispy Corn",
-      "desc": "Pan-fried sweetcorn sautÃ©ed in spicy ingredients.",
-      "explain": "Pan-fried sweetcorn sautÃ©ed in spicy ingredients.",
+      "desc": "Pan-fried sweetcorn saut\u00c3\u00a9ed in spicy ingredients.",
+      "explain": "Pan-fried sweetcorn saut\u00c3\u00a9ed in spicy ingredients.",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/Starters/zahraan-crispy-corn.jpeg",
@@ -1132,8 +1136,8 @@ window.SITE_CONTENT = {
       "cat": "starters",
       "sub": "Starters",
       "name": "Prawn Sticks",
-      "desc": "Jumbo prawns sautÃ©ed in rich sauce.",
-      "explain": "Jumbo prawns sautÃ©ed in rich sauce.",
+      "desc": "Jumbo prawns saut\u00c3\u00a9ed in rich sauce.",
+      "explain": "Jumbo prawns saut\u00c3\u00a9ed in rich sauce.",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/Starters/zahraan-prawn-sticks.jpg",
@@ -1454,8 +1458,8 @@ window.SITE_CONTENT = {
       "cat": "salad",
       "sub": "Salads",
       "name": "Caesar Salad",
-      "desc": "Crisp romaine, creamy dressing, parmesan, croutons â€” classic perfection!",
-      "explain": "Crisp romaine, creamy dressing, parmesan, croutons â€” classic perfection!",
+      "desc": "Crisp romaine, creamy dressing, parmesan, croutons \u2014 classic perfection!",
+      "explain": "Crisp romaine, creamy dressing, parmesan, croutons \u2014 classic perfection!",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/Salad/zahraan-caesar-salad.jpg",
@@ -1477,8 +1481,8 @@ window.SITE_CONTENT = {
       "cat": "salad",
       "sub": "Salads",
       "name": "Thenga Manga Pineapple Salad",
-      "desc": "Tropical mix: coconut, mango, pineapple â€” fresh, tangy delight!",
-      "explain": "Tropical mix: coconut, mango, pineapple â€” fresh, tangy delight!",
+      "desc": "Tropical mix: coconut, mango, pineapple \u2014 fresh, tangy delight!",
+      "explain": "Tropical mix: coconut, mango, pineapple \u2014 fresh, tangy delight!",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/Salad/zahraan-thenga-manga-pineapple-salad.jpg",
@@ -1500,8 +1504,8 @@ window.SITE_CONTENT = {
       "cat": "salad",
       "sub": "Salads",
       "name": "Pineapple Honey Mint Salad",
-      "desc": "Pineapple, honey, mint â€” sweet, zesty harmony!",
-      "explain": "Pineapple, honey, mint â€” sweet, zesty harmony!",
+      "desc": "Pineapple, honey, mint \u2014 sweet, zesty harmony!",
+      "explain": "Pineapple, honey, mint \u2014 sweet, zesty harmony!",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/Salad/zahraan-pineapple-honey-mint-salad.jpg",
@@ -1546,8 +1550,8 @@ window.SITE_CONTENT = {
       "cat": "salad",
       "sub": "Salads",
       "name": "Arabic Salad",
-      "desc": "Chopped veggies, parsley, olive oil â€” simple, refreshing delight!",
-      "explain": "Chopped veggies, parsley, olive oil â€” simple, refreshing delight!",
+      "desc": "Chopped veggies, parsley, olive oil \u2014 simple, refreshing delight!",
+      "explain": "Chopped veggies, parsley, olive oil \u2014 simple, refreshing delight!",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/Salad/zahraan-arabic-salad.jpg",
@@ -1569,8 +1573,8 @@ window.SITE_CONTENT = {
       "cat": "salad",
       "sub": "Salads",
       "name": "Cheese Salad",
-      "desc": "Creamy cheese, fresh greens, vibrant veggies â€” rich, flavorful indulgence!",
-      "explain": "Creamy cheese, fresh greens, vibrant veggies â€” rich, flavorful indulgence!",
+      "desc": "Creamy cheese, fresh greens, vibrant veggies \u2014 rich, flavorful indulgence!",
+      "explain": "Creamy cheese, fresh greens, vibrant veggies \u2014 rich, flavorful indulgence!",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/Salad/zahraan-cheese-salad.jpg",
@@ -2677,7 +2681,7 @@ window.SITE_CONTENT = {
       "explain": "Flavorful, spicy chicken cooked in a rich, aromatic gravy featuring traditional Punjabi spices.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/North Indian/zahraan-punjabi-chicken.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-punjabi-chicken.png",
       "veg": false,
       "vegan": false,
       "gf": true,
@@ -2700,7 +2704,7 @@ window.SITE_CONTENT = {
       "explain": "Spicy chicken cooked in a wok (kadai) with bell peppers, onions, tomatoes, and ground spices.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/North Indian/zahraan-kadai-chicken.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-kadai-chicken.png",
       "veg": false,
       "vegan": false,
       "gf": true,
@@ -2723,7 +2727,7 @@ window.SITE_CONTENT = {
       "explain": "Creamy, mild chicken cooked in rich tomato and butter-based makhani gravy.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/North Indian/zahraan-butter-chicken.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-butter-chicken.png",
       "veg": false,
       "vegan": false,
       "gf": true,
@@ -2746,7 +2750,7 @@ window.SITE_CONTENT = {
       "explain": "Chicken cooked in a bold, fiery black pepper gravy infused with spices.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/Non-veg/zahraan-chicken-pepper-fry.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-pepper-chicken.png",
       "veg": false,
       "vegan": false,
       "gf": true,
@@ -2792,7 +2796,7 @@ window.SITE_CONTENT = {
       "explain": "Stuffed paneer sandwiches cooked in a luscious, creamy spiced gravy.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/North Indian/zahraan-paneer-pasanda.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-paneer-pasanda.png",
       "veg": true,
       "vegan": false,
       "gf": true,
@@ -2815,7 +2819,7 @@ window.SITE_CONTENT = {
       "explain": "Yellow lentils cooked with spices and tempered with cumin, garlic, and ghee.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/North Indian/zahraan-dal-tadka.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-dal-tadka.png",
       "veg": true,
       "vegan": false,
       "gf": true,
@@ -2861,7 +2865,7 @@ window.SITE_CONTENT = {
       "explain": "Fragrant basmati rice cooked with mixed vegetables and whole mild spices.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/North Indian/zahraan-vegetable-pulao.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-vegetable-pulao.png",
       "veg": true,
       "vegan": false,
       "gf": true,
@@ -2884,7 +2888,7 @@ window.SITE_CONTENT = {
       "explain": "Fragrant rice dish prepared with saffron, fruits, dry fruits, and nuts.",
       "price": 0,
       "from": "Zahraan",
-      "img": "Food-Menu/North Indian/zahraan-kashmiri-pulao.jpeg",
+      "img": "Food-Menu/North Indian/zahraan-kashmiri-pulao.png",
       "veg": true,
       "vegan": false,
       "gf": true,
@@ -3895,8 +3899,8 @@ window.SITE_CONTENT = {
       "cat": "desserts",
       "sub": "Desserts",
       "name": "Paal Banana",
-      "desc": "Banana with jaggery sauce â€” slow-cooked, richly coconut layered, ripened nenthran aroma.",
-      "explain": "Banana with jaggery sauce â€” slow-cooked, richly coconut layered, ripened nenthran aroma.",
+      "desc": "Banana with jaggery sauce \u2014 slow-cooked, richly coconut layered, ripened nenthran aroma.",
+      "explain": "Banana with jaggery sauce \u2014 slow-cooked, richly coconut layered, ripened nenthran aroma.",
       "price": 0,
       "from": "Zahraan",
       "img": "Food-Menu/desserts/zahraan-banana-split.png",
@@ -4376,7 +4380,7 @@ window.SITE_CONTENT = {
   "settings": {
     "address": "1st Floor, Plot No: 2 & 3, 1st Cross, Nellithope, Anna Nagar, Puducherry, 605005",
     "comingSoon": false,
-    "comingSoonLine": "Open Daily Â· 11:00 AM â€“ 11:00 PM",
+    "comingSoonLine": "Open Daily \u00b7 11:00 AM \u2013 11:00 PM",
     "doordash": "",
     "email": "zahraan@gmail.com",
     "footerTagline": "Every plate, crafted with tradition.",
@@ -4456,10 +4460,10 @@ window.SITE_CONTENT = {
     "instagram": "https://www.instagram.com/zahraan_pondicherry/",
     "name": "Zahraan",
     "phone": "+91 88700 73370",
-    "seoDescription": "Zahraan â€” Authentic Indian, Persian & Arabian Cuisine, dum biryani, dosas, curries, catering. Open Monday to Sunday, 11 AM to 11 PM.",
-    "seoTitle": "Zahraan Â· Authentic Indian, Persian & Arabian Cuisine",
+    "seoDescription": "Zahraan \u2014 Authentic Indian, Persian & Arabian Cuisine, dum biryani, dosas, curries, catering. Open Monday to Sunday, 11 AM to 11 PM.",
+    "seoTitle": "Zahraan \u00b7 Authentic Indian, Persian & Arabian Cuisine",
     "shortAddress": "Nellithope, Anna Nagar, Puducherry",
-    "topbarNote": "Order at the counter Â· Catering",
-    "visitNote": "Open Monday to Sunday Â· 11:00 AM â€“ 11:00 PM."
+    "topbarNote": "Order at the counter \u00b7 Catering",
+    "visitNote": "Open Monday to Sunday \u00b7 11:00 AM \u2013 11:00 PM."
   }
 };

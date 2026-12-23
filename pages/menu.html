@@ -70,8 +70,7 @@
 <section class="sec menu" id="menu" data-aos="fade-up">
     <div class="container"><div class="row"><div class="col-12">
     <div class="sec-hd mb-4"><div><p class="kicker fx"><span data-cms="home.menu.kicker">The menu</span> · <span id="itemCount">147</span> dishes</p><h2 class="h2 fx st-6" data-cms="home.menu.title" data-aos="fade-right">Your taste buds <em>will travel.</em></h2></div><p class="lede fx" data-cms="home.menu.lede" data-aos="fade-left" data-aos-delay="100">From sizzling starters and charcoal-grilled Al-Faham to slow-cooked biriyanis, coastal seafood, fresh juices, mojitoes &amp; Kunafa — open 11 AM to 11 PM daily. Pick a category to explore.</p></div>
-    <div class="msearch fx st-8" data-aos="zoom-in" data-aos-delay="80"><label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search all 83 dishes: dosa, biryani, vegan…" autocomplete="off" aria-label="Search the menu"></label><div class="sres" id="sres"></div></div>
-    <button class="vegan-band fx" data-go="cat-vegan" id="veganBand" data-aos="fade-left" data-aos-delay="120"><span class="vb-ic"><svg width="26" height="26"><use href="#i-leaf"/></svg></span><span class="vb-t"><small data-cms="home.menu.veganLabel">Vegan at Zahraan</small><b><span id="veganN">32</span> <span data-cms="home.menu.veganTitle">vegan dishes, including fresh pressed juices and virgin mojitoes</span></b><em data-cms="home.menu.veganText">Made with oat milk and coconut oil. No dairy, no ghee.</em></span><span class="vb-pics"><img src="../assets/images/Food-Menu/juice/zahraan-mango-juice.png" alt="Mango Juice - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.0" data-w="200"><img src="../assets/images/Food-Menu/mojito/zahraan-lemon-mojito.png" alt="Lemon Mojito - Zahraan non-veg hotel in Pondicherry" data-cms-src="home.menu.veganImgs.1" data-w="200"></span><span class="vb-go">See the vegan menu <svg width="16" height="16"><use href="#i-arrow"/></svg></span></button>
+    <div class="msearch fx st-8" data-aos="zoom-in" data-aos-delay="80"><label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search all 147 dishes: biryani, al-faham, mojitoes…" autocomplete="off" aria-label="Search the menu"></label><div class="sres" id="sres"></div></div>
     <div class="day" id="day"></div>
     </div></div></div>
   </section>
@@ -136,6 +135,7 @@
 <script src="../assets/js/app.js"></script>
 <script>
   (function () {
+    if (!document.getElementById('owMain')) return;
     const WA_PHONE = '918870073370';
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let DATA = null, activeCat = 'starters', plate = [];

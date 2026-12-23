@@ -240,7 +240,14 @@ ll <!doctype html>
               const aosType = ['fade-right', 'zoom-in', 'fade-left'][idx % 3];
               return `<div class="col-12 col-sm-6 col-md-4" data-aos="${aosType}" data-aos-duration="900" data-aos-delay="${(idx % 3) * 140}">
                 <article class="ow-card ${qty ? 'picked' : ''}">
-                  <img src="${esc(/^(https?:|data:|\/|\.\.\/)/.test(it.img) ? it.img : '../assets/images/' + (it.img || 'placeholder.jpg'))}" alt="${esc(it.alt || (it.name + ' - Zahraan non-veg hotel in Pondicherry'))}" loading="lazy">
+                  <div class="dish-photo">
+                    <img src="${esc(/^(https?:|data:|\/|\.\.\/)/.test(it.img) ? it.img : '../assets/images/' + (it.img || 'placeholder.jpg'))}" alt="${esc(it.alt || (it.name + ' - Zahraan non-veg hotel in Pondicherry'))}" loading="lazy">
+                    ${cat.showSteam === false ? '' : `<svg class="steam" viewBox="0 0 120 140" aria-hidden="true">
+                      <path d="M40 140 C 26 110, 54 92, 40 64 S 50 24, 40 0"/>
+                      <path d="M62 140 C 48 112, 76 90, 62 60 S 72 22, 62 0"/>
+                      <path d="M84 140 C 70 108, 98 92, 84 66 S 94 26, 84 2"/>
+                    </svg>`}
+                  </div>
                   <div class="ow-cb">
                     <h4>${esc(it.name)}</h4>
                     <p>${esc(it.desc)}</p>

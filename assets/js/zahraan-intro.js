@@ -404,15 +404,6 @@
   // ---------------------------------------------------------------
   function shouldSkip() {
     if (Q.has('nointro') || Q.has('table') || Q.has('counter')) return true;
-    if (Q.has('intro') || Q.has('t')) return false;
-    // Show the welcome preloader only once for this browser.
-    try {
-      if (localStorage.getItem('ak-home-intro-seen') === '1') return true;
-      localStorage.setItem('ak-home-intro-seen', '1');
-    } catch (e) {
-      if (window.__akHomeIntroSeen) return true;
-      window.__akHomeIntroSeen = true;
-    }
     try { var n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'back_forward') return true; } catch (e) { }
     return false;
   }

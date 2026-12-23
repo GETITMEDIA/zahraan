@@ -3429,7 +3429,7 @@ textarea.note:focus {
   padding: 12px 12px 20px;
 }
 
-.pop>*:not(img) {
+.pop>*:not(.dish-photo) {
   margin-left: 10px;
   margin-right: 10px;
 }
@@ -4985,23 +4985,46 @@ textarea.note:focus {
   transition: transform .8s var(--ease);
 }
 
+.dish-photo {
+  position: relative;
+  overflow: hidden;
+}
+
 .steam {
   position: absolute;
-  left: 30%;
-  top: -4%;
-  width: 40%;
-  height: 42%;
+  left: 27%;
+  top: 0;
+  width: 46%;
+  height: 50%;
   pointer-events: none;
+  filter: blur(3px) drop-shadow(0 1px 2px rgba(56, 34, 8, .18));
+  mask-image: linear-gradient(transparent, #000 32%, #000 75%, transparent);
+}
+
+.tile .steam {
+  top: 15%;
+}
+
+.steam-offscreen,
+:is(.hs-slide:not(.active), .sheet:not(.on), .mpage:not(.on)) .steam {
+  visibility: hidden;
+  --steam-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam {
+    display: none;
+  }
 }
 
 .steam path {
   fill: none;
-  stroke: rgba(255, 255, 255, .8);
-  stroke-width: 3;
+  stroke: #fff;
+  stroke-width: 8;
   stroke-linecap: round;
-  filter: blur(2px);
-  stroke-dasharray: 60 220;
-  animation: steam 4.6s ease-in-out infinite;
+  stroke-dasharray: 82 220;
+  animation: steam 4.6s linear infinite;
+  animation-play-state: var(--steam-state, running);
 }
 
 .steam path:nth-child(2) {
@@ -5012,18 +5035,23 @@ textarea.note:focus {
   animation-delay: -3s;
 }
 
+.item:nth-child(even) .steam path,
+.tile:nth-child(even) .steam path {
+  animation-duration: 4s;
+}
+
 @keyframes steam {
   0% {
-    stroke-dashoffset: 280;
+    stroke-dashoffset: 82;
     opacity: 0;
   }
 
-  30% {
-    opacity: .9;
+  28%, 50% {
+    opacity: .62;
   }
 
   100% {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: -150;
     opacity: 0;
   }
 }
@@ -5351,13 +5379,13 @@ textarea.note:focus {
   object-fit: contain;
 }
 
-.pop {
+#pop.pop {
   padding: 0 0 18px !important;
   overflow: hidden;
   border-radius: 22px;
 }
 
-.pop img {
+#pop.pop img {
   width: 100% !important;
   aspect-ratio: 16 / 10 !important;
   object-fit: cover !important;
@@ -5366,13 +5394,13 @@ textarea.note:focus {
   display: block;
 }
 
-.pop h4 {
+#pop.pop h4 {
   font-size: 20px !important;
   line-height: 1.3 !important;
   margin: 14px 18px 0 !important;
 }
 
-.pop .bar {
+#pop.pop .bar {
   margin: 14px 18px 0 !important;
 }
 
@@ -10565,11 +10593,6 @@ address {
   box-shadow: 0 36px 70px -36px rgba(11, 51, 29, .55) !important;
 }
 
-.mp-photo .pf::after,
-.mp-photo .pf .steam {
-  display: none !important;
-}
-
 #mpSlideImg {
   object-fit: cover !important;
   transform: none !important;
@@ -11164,13 +11187,70 @@ body {
 
 @media (max-width: 767px) {
 
+  .sec,
+  .ab-sec {
+    padding: 40px 0 !important;
+  }
+
+  .hero h1 {
+    font-size: 32px !important;
+    line-height: 1.08 !important;
+    margin: 10px 0 14px !important;
+  }
+
   .h2,
   .jr-head .h2,
   .story-title,
-  .ab-title {
-    font-size: 30px !important;
-    line-height: 1.15 !important;
+  .ab-title,
+  #story .h2,
+  #founders .h2,
+  .ab-sec .ab-title,
+  .ab-sec .h2 {
+    font-size: 26px !important;
+    line-height: 1.18 !important;
   }
+
+  .mlabel h3,
+  .fm-hd h3 {
+    font-size: 23px !important;
+    line-height: 1.18 !important;
+    margin: 6px 0 6px !important;
+  }
+
+  .mlabel p,
+  .lede,
+  .sec-hd .lede {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  .kicker {
+    font-size: 10px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .sec-hd {
+    gap: 10px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .moment {
+    padding: 18px 0 !important;
+    gap: 12px !important;
+  }
+
+  .day-cta {
+    margin-top: 18px !important;
+  }
+
+  #dinein .h2 em {
+    display: block;
+  }
+}
+
+#mpage .foot .fx {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .day-cta {

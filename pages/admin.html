@@ -34,6 +34,7 @@
     <div class="top-actions">
       <button class="btn btn-line" id="tabMenuBtn">Menu Items</button>
       <button class="btn btn-light" id="tabOrdersBtn">Orders (<span id="ordCountBadge">0</span>)</button>
+      <button class="btn btn-light" id="tabBookingsBtn">Table Bookings (<span id="bkCountBadge">0</span>)</button>
       <a class="btn btn-line" href="../index.html">← View Website</a>
       <button class="btn btn-gold" id="addBtn">+ Add New Dish</button>
     </div>
@@ -50,7 +51,31 @@
     <section id="ordersSection" hidden>
       <div class="grid" id="ordersGrid"></div>
     </section>
+    <section id="bookingsSection" hidden>
+      <div class="grid" id="bookingsGrid"></div>
+    </section>
   </main>
+
+  <div class="modal-bg" id="bkPreviewBg">
+    <div class="modal" style="max-width:520px">
+      <div class="modal-hd">
+        <h2>Confirm Table Booking &amp; Send WhatsApp</h2>
+        <button type="button" class="btn btn-light" id="closeBkPreview">✕</button>
+      </div>
+      <div style="display:grid;gap:12px;margin-top:12px">
+        <label style="display:grid;gap:6px;font-weight:600;font-size:13px">Table Number *
+          <input id="bkTableNo" type="text" value="Table 01" placeholder="e.g. Table 04 / VIP-2" style="padding:10px 12px;border:1px solid #d7d2c6;border-radius:10px;font:14px inherit">
+        </label>
+        <label style="display:grid;gap:6px;font-weight:600;font-size:13px">WhatsApp Confirmation Preview
+          <textarea id="bkMsgPreview" rows="10" style="padding:10px 12px;border:1px solid #d7d2c6;border-radius:10px;font:13.5px/1.5 inherit"></textarea>
+        </label>
+      </div>
+      <div class="modal-ft" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <button type="button" class="btn btn-light" id="cancelBkPreview">Cancel</button>
+        <a class="btn btn-gold" id="confirmBkSend" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
 
   <footer style="margin-top:48px;padding:20px 28px;background:#0b331d;color:#f7f4ec;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px">
     <img src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan" style="height:28px;width:auto;filter:brightness(0) invert(1)">
@@ -103,7 +128,6 @@
             placeholder="Simple explanation for first-time guests..."></textarea></label>
         <div class="full checks">
           <label><input type="checkbox" name="veg"> Vegetarian</label>
-          <label><input type="checkbox" name="vegan"> Vegan</label>
           <label><input type="checkbox" name="gf"> Gluten-Free</label>
           <label><input type="checkbox" name="nuts"> Contains Nuts</label>
           <label><input type="checkbox" name="heat"> Spicy / Heat Choice</label>
@@ -207,12 +231,12 @@
       }
 
       function renderStats() {
-        const veganCnt = items.filter(i => i.vegan).length;
+        const vegCnt = items.filter(i => i.veg).length;
         const sigCnt = items.filter(i => i.signature).length;
         $('#stats').innerHTML = `
           <div class="stat"><small>Total Dishes</small><b>${items.length}</b></div>
           <div class="stat"><small>Categories</small><b>${categories.length}</b></div>
-          <div class="stat"><small>Vegan Dishes</small><b>${veganCnt}</b></div>
+          <div class="stat"><small>Vegetarian</small><b>${vegCnt}</b></div>
           <div class="stat"><small>Signature Picks</small><b>${sigCnt}</b></div>
         `;
       }
@@ -239,7 +263,7 @@
               <div class="meta">${esc(catName(it.cat))}${it.sub ? ' · ' + esc(it.sub) : ''}${it.from ? ' · ' + esc(it.from) : ''}</div>
               <p class="desc">${esc(it.desc)}</p>
               <div class="badges">
-                ${it.vegan ? '<span class="badge v">VEGAN</span>' : it.veg ? '<span class="badge v">VEG</span>' : ''}
+                ${it.veg ? '<span class="badge v">VEG</span>' : ''}
                 ${it.gf ? '<span class="badge">GF</span>' : ''}
                 ${it.heat ? '<span class="badge">SPICY</span>' : ''}
                 ${it.special ? '<span class="badge sig">TODAY\'S SPECIAL</span>' : ''}
@@ -270,7 +294,6 @@
           f.desc.value = item.desc || '';
           f.explain.value = item.explain || '';
           f.veg.checked = !!item.veg;
-          f.vegan.checked = !!item.vegan;
           f.gf.checked = !!item.gf;
           f.nuts.checked = !!item.nuts;
           f.heat.checked = !!item.heat;
@@ -351,8 +374,8 @@
           img: f.img.value.trim(),
           desc: f.desc.value.trim(),
           explain: f.explain.value.trim() || f.desc.value.trim(),
-          veg: f.veg.checked || f.vegan.checked,
-          vegan: f.vegan.checked,
+          veg: f.veg.checked,
+          vegan: false,
           gf: f.gf.checked,
           nuts: f.nuts.checked,
           heat: f.heat.checked,
@@ -431,15 +454,17 @@
         `).join('');
       }
       function switchAdminTab(tab) {
-        const isOrd = tab === 'orders';
-        $('#dishGrid').hidden = isOrd;
-        $('#catPills').hidden = isOrd;
-        $('.toolbar').hidden = isOrd;
-        $('#ordersSection').hidden = !isOrd;
-        if (isOrd) renderOrders();
+        $('#dishGrid').hidden = tab !== 'menu';
+        $('#catPills').hidden = tab !== 'menu';
+        $('.toolbar').hidden = tab !== 'menu';
+        $('#ordersSection').hidden = tab !== 'orders';
+        $('#bookingsSection').hidden = tab !== 'bookings';
+        if (tab === 'orders') renderOrders();
+        if (tab === 'bookings') renderBookings();
       }
       $('#tabMenuBtn').addEventListener('click', () => switchAdminTab('menu'));
       $('#tabOrdersBtn').addEventListener('click', () => switchAdminTab('orders'));
+      $('#tabBookingsBtn').addEventListener('click', () => switchAdminTab('bookings'));
       $('#ordersGrid').addEventListener('click', e => {
         const waBtn = e.target.closest('[data-wa-ord]');
         if (waBtn) {
@@ -479,6 +504,82 @@
       $('#closeWaPreview').addEventListener('click', () => $('#waPreviewBg').classList.remove('open'));
       $('#cancelWaPreview').addEventListener('click', () => $('#waPreviewBg').classList.remove('open'));
       $('#ordCountBadge').textContent = getOrders().length;
+
+      // ================= Table Bookings & WhatsApp Confirmation =================
+      let activeBookingId = null;
+      function getBookings() {
+        try { return JSON.parse(localStorage.getItem('ak-bookings') || '[]'); } catch (e) { return []; }
+      }
+      function saveBookings(list) {
+        try { localStorage.setItem('ak-bookings', JSON.stringify(list)); } catch (e) {}
+      }
+      function buildBkConfirmMsg(bk, tableNo) {
+        return `Hi ${bk.name || 'Guest'},\n\nThank you for booking a table with Zahraan!\nYour table reservation #${bk.id} has been confirmed.\n\nTable Number: ${tableNo || 'Table 01'}\nGuests: ${bk.guests || '2 Guests'}\nDate & Time: ${bk.date || ''} · ${bk.time || ''}${bk.notes ? '\nNote: ' + bk.notes : ''}\n\nWe look forward to welcoming you!\n\nThanks & Regards,\nZahraan Restaurant, Puducherry`;
+      }
+      function renderBookings() {
+        const list = getBookings();
+        $('#bkCountBadge').textContent = list.length;
+        const grid = $('#bookingsGrid');
+        if (!list.length) {
+          grid.innerHTML = '<div class="card" style="padding:28px;text-align:center;grid-column:1/-1"><h3>No table bookings yet</h3><p style="margin-top:6px;opacity:.75">When a guest submits "Book a Table", their booking will appear here.</p></div>';
+          return;
+        }
+        grid.innerHTML = list.map(bk => `
+          <article class="card" style="padding:18px;display:grid;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong style="font-size:16px">#${esc(bk.id)}</strong>
+              <span class="pill" style="background:${bk.status === 'Confirmed' ? '#0b331d' : '#b89446'};color:#fff">${esc(bk.status || 'Pending')}${bk.tableNo ? ' · ' + esc(bk.tableNo) : ''}</span>
+            </div>
+            <div><b>${esc(bk.name)}</b> · <a href="tel:${esc(bk.phone)}">${esc(bk.phone || 'No mobile')}</a></div>
+            <div style="font-size:13px"><b>${esc(bk.guests || '2 Guests')}</b> · ${esc(bk.date || '')} at ${esc(bk.time || '')}</div>
+            ${bk.notes ? `<div style="font-size:12.5px;opacity:.8">Note: ${esc(bk.notes)}</div>` : ''}
+            <div style="display:flex;gap:8px;margin-top:4px">
+              <button type="button" class="btn btn-gold" data-bk-wa="${esc(bk.id)}" style="flex:1">Assign Table &amp; Send WhatsApp</button>
+              <button type="button" class="btn btn-light" data-del-bk="${esc(bk.id)}">✕</button>
+            </div>
+          </article>
+        `).join('');
+      }
+      $('#bookingsGrid').addEventListener('click', e => {
+        const waBtn = e.target.closest('[data-bk-wa]');
+        if (waBtn) {
+          const bk = getBookings().find(b => b.id === waBtn.dataset.bkWa);
+          if (!bk) return;
+          activeBookingId = bk.id;
+          $('#bkTableNo').value = bk.tableNo || 'Table 01';
+          const msg = buildBkConfirmMsg(bk, $('#bkTableNo').value);
+          $('#bkMsgPreview').value = msg;
+          $('#confirmBkSend').href = customerWaUrl(bk.phone, msg);
+          $('#bkPreviewBg').classList.add('open');
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-bk]');
+        if (delBtn) {
+          saveBookings(getBookings().filter(b => b.id !== delBtn.dataset.delBk));
+          renderBookings();
+        }
+      });
+      $('#bkTableNo').addEventListener('input', () => {
+        const bk = getBookings().find(b => b.id === activeBookingId);
+        if (!bk) return;
+        const msg = buildBkConfirmMsg(bk, $('#bkTableNo').value);
+        $('#bkMsgPreview').value = msg;
+        $('#confirmBkSend').href = customerWaUrl(bk.phone, msg);
+      });
+      $('#bkMsgPreview').addEventListener('input', () => {
+        const bk = getBookings().find(b => b.id === activeBookingId);
+        if (!bk) return;
+        $('#confirmBkSend').href = customerWaUrl(bk.phone, $('#bkMsgPreview').value);
+      });
+      $('#confirmBkSend').addEventListener('click', () => {
+        const tNo = $('#bkTableNo').value.trim();
+        const list = getBookings().map(b => b.id === activeBookingId ? Object.assign({}, b, { status: 'Confirmed', tableNo: tNo }) : b);
+        saveBookings(list);
+        setTimeout(() => { $('#bkPreviewBg').classList.remove('open'); renderBookings(); }, 150);
+      });
+      $('#closeBkPreview').addEventListener('click', () => $('#bkPreviewBg').classList.remove('open'));
+      $('#cancelBkPreview').addEventListener('click', () => $('#bkPreviewBg').classList.remove('open'));
+      $('#bkCountBadge').textContent = getBookings().length;
 
       loadData();
     })();
