@@ -111,7 +111,7 @@
     function scrollToId(id) {
       var t = document.getElementById(id);
       if (!t) {
-        var pages = { menu: PAGE_PFX + 'menu.html', specials: ROOT_PFX + 'index.html#specials', dinein: ROOT_PFX + 'index.html#dinein', map: PAGE_PFX + 'spice-map.html', story: PAGE_PFX + 'about.html', founders: PAGE_PFX + 'about.html#founders', visit: PAGE_PFX + 'visit.html', top: ROOT_PFX + 'index.html', why: ROOT_PFX + 'index.html#why' };
+        var pages = { menu: PAGE_PFX + 'menu.html', specials: ROOT_PFX + 'index.html#specials', dinein: ROOT_PFX + 'index.html#dinein', amenities: ROOT_PFX + 'index.html#amenities', reviews: ROOT_PFX + 'index.html#reviews', map: PAGE_PFX + 'spice-map.html', story: PAGE_PFX + 'about.html', founders: PAGE_PFX + 'about.html#founders', visit: PAGE_PFX + 'visit.html', top: ROOT_PFX + 'index.html', why: ROOT_PFX + 'index.html#why' };
         if (pages[id]) { location.href = pages[id]; return; }
         return;
       }
@@ -230,7 +230,7 @@
       var q = encodeURIComponent(BIZ.address);
       var dl = $('#dirLink'); if (dl) dl.href = 'https://maps.app.goo.gl/sQ2WRVr72xXwnDPX9';
       var gm = $('#gmap'); if (gm && !gm.getAttribute('src')) gm.src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4122.180696446297!2d79.80871537592144!3d11.9316015273866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a536100242253b9%3A0xac5c5fba933b1516!2sZahraan%20Non%20Veg%20Hotel!5e1!3m2!1sen!2sin!4v1797834890586!5m2!1sen!2sin';
-      if ($('#addr')) { $('#addr').textContent = BIZ.address; $('#addr').classList.remove('ph'); }
+      if ($('#addr')) { $('#addr').innerHTML = esc(BIZ.address).replace(/,\s*/g, ',<br>'); $('#addr').classList.remove('ph'); }
       if ($('#tbAddr')) { $('#tbAddr').textContent = (CONTENT && CONTENT.settings && CONTENT.settings.shortAddress) || BIZ.address; $('#tbAddr').classList.remove('ph'); }
       var t = $('#tel'); if (t) { t.textContent = BIZ.phone; t.href = telHref(); t.classList.remove('ph'); }
       var m = $('#mail'); if (m) { m.textContent = BIZ.email; m.href = 'mailto:' + BIZ.email; m.classList.remove('ph'); }
@@ -239,7 +239,6 @@
       $$('.js-dd').forEach(function (a) { if (BIZ.doordash) { a.href = BIZ.doordash; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'DoorDash delivery'; } });
       if (BIZ.instagram) $$('.js-ig').forEach(function (a) { a.href = BIZ.instagram; a.target = '_blank'; a.rel = 'noopener'; var h = a.querySelector('[data-handle]') || (a.dataset.handle != null ? a : null); if (h) h.textContent = BIZ.igHandle; a.classList.remove('ph'); });
       $$('.js-dir').forEach(function (a) { a.href = 'https://maps.app.goo.gl/sQ2WRVr72xXwnDPX9'; });
-      $$('.js-apple').forEach(function (a) { a.href = 'https://maps.apple.com/?daddr=' + q; });
       $$('.js-addr').forEach(function (a) { a.textContent = BIZ.address; a.classList.remove('ph'); });
       $$('.js-call').forEach(function (a) { a.href = telHref(); });
       $$('.hd .btn.js-call').forEach(function (a) { a.textContent = 'Call ' + BIZ.phone.replace('+91 ', ''); });
@@ -257,7 +256,7 @@
       var isFav = favs.indexOf(it.id) >= 0;
       var dl = Math.round((+delay || 0) * 1000);
       return '<article class="item fx ' + (it.vegan ? 'is-vegan ' : '') + (cls || '') + '"' + (delay ? ' style="--d:' + delay + 's"' : '') + ' data-aos="' + (aosAnim || 'zoom-in') + '" data-aos-delay="' + dl + '"' + (aosDur ? ' data-aos-duration="' + aosDur + '"' : '') + ' data-id="' + it.id + '" data-cat="' + esc(it.cat) + '" tabindex="0">' +
-        '<div class="im"><img src="' + IMG(it.img) + '" alt="' + esc(seoAlt(it)) + '" loading="lazy" decoding="async"><div class="tags">' + tags + '</div>' +
+        '<div class="im"><img src="' + IMG(it.img) + '" alt="' + esc(seoAlt(it)) + '" loading="lazy" decoding="async">' +
         '<button type="button" class="fav' + (isFav ? ' on' : '') + '" data-fav="' + it.id + '" aria-label="' + (isFav ? 'Remove from favorites' : 'Add to favorites') + '" aria-pressed="' + (isFav ? 'true' : 'false') + '" title="' + (isFav ? 'Saved in Favorites' : 'Save to Favorites') + '">' + icon('heart', 19) + '</button></div>' +
         '<div class="it-b">' +
         '<div class="nm"><h4>' + esc(it.name) + '</h4></div>' +
@@ -276,13 +275,14 @@
       if ($('#rail')) $('#rail').innerHTML = spec.map(function (k, i) { var it = BYIMG[k]; return it ? card(it, '', (i * .35).toFixed(2), 'fade-right', 1100) : ''; }).join('');
       renderDay(); renderFullMenu();
       // ghee shop
-      var pr = $('#prods'); if (pr) pr.innerHTML = PRODS.map(function (k) { return BYIMG[k] ? card(BYIMG[k]) : ''; }).join('');
+      var pr = $('#prods'); if (pr) { var pa = ['fade-right', 'fade-up', 'fade-up', 'fade-left']; pr.innerHTML = PRODS.map(function (k, i) { return BYIMG[k] ? card(BYIMG[k], '', (i % 4 * .07).toFixed(2), pa[i % 4], 750) : ''; }).join(''); }
       $$('.hot').forEach(function (h) { var it = BYID[h.dataset.dish]; if (it) $('b', h).textContent = money(it.price); });
       $$('.pc[data-dish]').forEach(function (h) { var it = BYID[h.dataset.dish]; if (it) { $('em', h).textContent = shortName(it.name); $('b', h).textContent = money(it.price); h.setAttribute('aria-label', it.name); } });
       renderMap(); renderSpices(); renderTrivia(); renderJourney(); splitWordmark();
     }
     function menuGroupHtml(l, label) {
-      var cards = l.map(function (it, n) { return card(it, '', (n % 4 * .06).toFixed(2)); }).join('');
+      var rowAnims = ['fade-right', 'fade-up', 'fade-up', 'fade-left'];
+      var cards = l.map(function (it, n) { return card(it, '', (n % 4 * .07).toFixed(2), rowAnims[n % 4], 750); }).join('');
       var hd = label ? '<div class="mg-head"><p class="mgroup-sub">' + esc(label) + '</p>' + (l.length > 4 ? '<button type="button" class="btn btn--line btn--sm mg-more" data-mg-more data-label="' + esc(label) + '" aria-expanded="false">View All ' + esc(label) + ' →</button>' : '') + '</div>' : '';
       if (l.length <= 4) return hd + '<div class="grid">' + cards + '</div>';
       return '<div class="mg-wrap">' + hd +
@@ -303,6 +303,11 @@
       }
       box.innerHTML = MENU.categories.map(function (c) {
         var list = MENU.items.filter(function (i) { return i.cat === c.id; });
+        if (c.id === 'drinks') {
+          MENU.items.forEach(function (i) {
+            if (/^(rose milk|chikku shake)$/i.test(i.name) && list.indexOf(i) < 0) list.push(i);
+          });
+        }
         if (!list.length) return '';
         var moreBtn = list.length > 4 ? '<button type="button" class="btn btn--line btn--sm mg-more" data-mg-more data-label="' + esc(c.name) + '" aria-expanded="false">View All ' + esc(c.name) + ' →</button>' : '';
         return '<div class="fm-sec" id="fm-' + esc(c.id) + '">' +
@@ -313,16 +318,16 @@
     }
 
     // ================= menu as separate pages, one per moment of the day =================
-    var ORDER = ['starters', 'signatures', 'soup', 'salad', 'seafood', 'pan-asian', 'south-indian', 'turkish', 'biryani', 'north-indian', 'breads', 'drinks', 'mojitoes', 'desserts', 'continental'];
+    var ORDER = ['starters', 'signatures', 'soup', 'salad', 'seafood', 'pan-asian', 'south-indian', 'turkish', 'biryani', 'north-indian', 'breads', 'continental', 'drinks', 'mojitoes', 'shakes', 'desserts'];
     var MOM = {
       begin: { name: 'Starters, Soup & Salad', when: 'To Begin', clock: 12, cats: ['starters', 'soup', 'salad'], line: 'Crispy starters, warm aromatic soups, and fresh salads to open your meal.' },
       grill: { name: 'Signatures, Seafood & Grills', when: 'House Specials', clock: 14, cats: ['signatures', 'seafood', 'turkish', 'pan-asian'], line: 'Zahraan signatures, coastal catch, Turkish & Al-Faham grills, and Pan Asian wok classics.' },
       mains: { name: 'Indian Mains, Biriyani & Breads', when: 'The Feast', clock: 19, cats: ['south-indian', 'north-indian', 'biryani', 'breads', 'continental'], line: 'Malabar & Chettinadu specialties, North Indian curries, biriyanis, tandoor breads, and continental pastas.' },
-      finish: { name: 'Drinks & Desserts', when: 'Refresh & Finish', clock: 21, cats: ['drinks', 'mojitoes', 'desserts'], line: 'Fresh pressed juices, Kannur cocktails, mojitoes, Kunafa, Royal Falooda, and Elaneer pudding.' }
+      finish: { name: 'Juices, Shakes & Desserts', when: 'Refresh & Finish', clock: 21, cats: ['drinks', 'mojitoes', 'shakes', 'desserts'], line: 'Fresh pressed juices, chilled mojitoes, thick shakes, Kunafa, Royal Falooda, and Elaneer pudding.' }
     };
-    var KICK = { starters: 'Crispy & sizzling beginnings', signatures: 'Zahraan house specials', soup: 'Warm & aromatic broths', salad: 'Fresh, crisp & zesty', seafood: 'Coastal & fresh catch', 'pan-asian': 'Wok-tossed favourites', 'south-indian': 'Malabar & Chettinadu heritage', turkish: 'Charcoal-grilled & Persian inspired', biryani: 'Aromatic & slow-cooked', 'north-indian': 'Rich gravies & classic curries', breads: 'Fresh from the clay oven & tawa', drinks: 'Fresh juices & shakes', mojitoes: 'Chilled virgin mojitoes', desserts: 'Sweet endings & ice creams', continental: 'Creamy & spicy pastas', vegan: 'Plant-based · No dairy, no ghee' };
+    var KICK = { starters: 'Crispy & sizzling beginnings', signatures: 'Zahraan house specials', soup: 'Warm & aromatic broths', salad: 'Fresh, crisp & zesty', seafood: 'Coastal & fresh catch', 'pan-asian': 'Wok-tossed favourites', 'south-indian': 'Malabar & Chettinadu heritage', turkish: 'Charcoal-grilled & Persian inspired', biryani: 'Aromatic & slow-cooked', 'north-indian': 'Rich gravies & classic curries', breads: 'Fresh from the clay oven & tawa', drinks: 'Fresh juices & coolers', mojitoes: 'Chilled virgin mojitoes', shakes: 'Thick shakes & milk coolers', desserts: 'Sweet endings & ice creams', continental: 'Creamy & spicy pastas', vegan: 'Plant-based · No dairy, no ghee' };
     var CAT = {};
-    function momentOf(id) { for (var k in MOM) if (MOM[k].cats.indexOf(id) >= 0) return k; return 'lunch'; }
+    function momentOf(id) { for (var k in MOM) if (MOM[k] && MOM[k].cats && MOM[k].cats.indexOf(id) >= 0) return k; return Object.keys(MOM)[0] || 'finish'; }
     function clock(h) {
       var t = ''; for (var i = 0; i < 12; i++) t += '<line x1="20" y1="3.6" x2="20" y2="' + (i % 3 ? 5.4 : 7) + '" transform="rotate(' + i * 30 + ' 20 20)"/>';
       return '<svg class="clock" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.4"/><g class="tk">' + t + '</g><line class="hh" x1="20" y1="20" x2="20" y2="11" style="--a:' + ((h % 12) * 30) + 'deg"/><line class="mh" x1="20" y1="20" x2="20" y2="6.6" style="--a:0deg"/><circle class="cd" cx="20" cy="20" r="1.9"/></svg>';
@@ -330,7 +335,7 @@
     var JAR = '<svg class="clock" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.4"/><path d="M14 13h12v3l2 3v11a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V19l2-3z" fill="none" stroke-width="1.6"/><path d="M13 22h14" stroke-width="1.4"/></svg>';
     function tileHtml(c, i) {
       var anim = _aosCycle[i % _aosCycle.length];
-      return '<div class="tile fx" style="--d:' + (i * .07).toFixed(2) + 's" data-aos="' + anim + '" data-aos-delay="' + (i % 4 * 60) + '" data-go="cat-' + c.id + '"><img src="' + IMG(c.img, 900) + '" alt="' + esc(seoAlt(c)) + '" loading="lazy"><div class="tt"><h3>' + esc(c.name) + '</h3></div><span class="count">' + c.count + ' ' + (c.id === 'drinks' || c.id === 'mojitoes' ? 'drinks' : c.id === 'ghee' ? 'items' : 'dishes') + ' &nbsp;→</span></div>';
+      return '<div class="tile fx" style="--d:' + (i * .07).toFixed(2) + 's" data-aos="' + anim + '" data-aos-delay="' + (i % 4 * 60) + '" data-go="cat-' + c.id + '"><img src="' + IMG(c.img, 900) + '" alt="' + esc(seoAlt(c)) + '" loading="lazy"><div class="tt"><h3>' + esc(c.name) + '</h3></div><span class="count">' + c.count + ' ' + (c.id === 'drinks' || c.id === 'mojitoes' || c.id === 'shakes' ? 'drinks' : c.id === 'ghee' ? 'items' : 'dishes') + ' &nbsp;→</span></div>';
     }
     function renderDay() {
       MENU.categories.forEach(function (c) { CAT[c.id] = c; });
@@ -368,6 +373,11 @@
     function renderCat(id) {
       var c = CAT[id], m = momentOf(id), M = id === 'vegan' ? { clock: null, line: VEGAN_LINE } : MOM[m];
       var list = id === 'vegan' ? MENU.items.filter(function (it) { return it.vegan; }).map(function (it) { return Object.assign({}, it, { sub: CAT[it.cat].name }); }) : MENU.items.filter(function (it) { return it.cat === id; }), subs = [];
+      if (id === 'drinks') {
+        MENU.items.forEach(function (it) {
+          if (/^(rose milk|chikku shake)$/i.test(it.name) && list.indexOf(it) < 0) list.push(it);
+        });
+      }
       list.forEach(function (it) { if (subs.indexOf(it.sub) < 0) subs.push(it.sub); });
       var vegN = list.filter(function (it) { return it.veg; }).length, min = Math.min.apply(null, list.map(function (it) { return it.price; }));
       var star = list.filter(function (it) { return it.signature || it.weekend; })[0] || list[0];
@@ -375,13 +385,13 @@
       var others = ORDER.filter(function (o) { return o !== id; });
       var sameMoment = (M.cats || []).filter(function (o) { return o !== id && CAT[o]; });
       var also = sameMoment.concat(others.filter(function (o) { return sameMoment.indexOf(o) < 0; })).slice(0, 4);
-      return '<div class="mp-bar"><div class="mp-pills">' + ORDER.concat(['vegan']).map(function (o) { return '<button class="mp-pill' + (o === id ? ' on' : '') + '" data-cat="' + o + '">' + (CAT[o].img && o !== 'vegan' ? '<img src="' + IMG(CAT[o].img, 120) + '" alt="' + esc(seoAlt(CAT[o])) + '">' : '<i class="dot" data-m="' + (o === 'vegan' ? 'vegan' : momentOf(o)) + '"></i>') + esc(CAT[o].name) + '</button>'; }).join('') + '</div></div>' +
+      return '<div class="mp-bar"><button type="button" class="mp-cat-scroll" data-cat-scroll="-1" aria-label="Scroll categories left" aria-controls="mpCategoryList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg></button><div class="mp-pills" id="mpCategoryList" tabindex="0" role="region" aria-label="Menu categories" data-lenis-prevent>' + ORDER.concat(['vegan']).map(function (o) { return '<button class="mp-pill' + (o === id ? ' on' : '') + '" data-cat="' + o + '">' + (CAT[o].img && o !== 'vegan' ? '<img src="' + IMG(CAT[o].img, 120) + '" alt="' + esc(seoAlt(CAT[o])) + '">' : '<i class="dot" data-m="' + (o === 'vegan' ? 'vegan' : momentOf(o)) + '"></i>') + esc(CAT[o].name) + '</button>'; }).join('') + '</div><button type="button" class="mp-cat-scroll" data-cat-scroll="1" aria-label="Scroll categories right" aria-controls="mpCategoryList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></button></div>' +
         '<section class="mp-hero play" id="mpHero" data-m="' + m + '"><div class="scene">' + scene(m) + '</div>' +
         '<div class="mp-in"><div class="mp-txt">' +
         '<p class="kicker">' + esc(KICK[id]) + '</p>' +
-        '<div class="mp-title-row"><h2>' + esc(c.name) + '</h2><div class="mp-meta"><span>' + list.length + (id === 'drinks' || id === 'mojitoes' ? ' drinks' : id === 'ghee' ? ' items' : ' dishes') + '</span>' + (vegN && id !== 'drinks' && id !== 'mojitoes' && id !== 'ghee' && id !== 'vegan' ? '<span>' + vegN + ' vegetarian</span>' : '') + (min > 0 ? '<span>From ' + money(min) + '</span>' : '') + '</div></div>' +
+        '<div class="mp-title-row"><h2>' + esc(c.name) + '</h2><div class="mp-meta"><span>' + list.length + (id === 'drinks' || id === 'mojitoes' || id === 'shakes' ? ' drinks' : id === 'ghee' ? ' items' : ' dishes') + '</span>' + (vegN && id !== 'drinks' && id !== 'mojitoes' && id !== 'shakes' && id !== 'ghee' && id !== 'vegan' ? '<span>' + vegN + ' vegetarian</span>' : '') + (min > 0 ? '<span>From ' + money(min) + '</span>' : '') + '</div></div>' +
         '<p>' + esc(c.blurb) + ' ' + esc(M.line) + '</p>' +
-        '<div class="mp-also"><small class="mp-also-hd">ALSO EXPLORE</small><div class="mp-also-row">' + also.map(function (o) { var co = CAT[o]; return '<button class="mp-also-card" data-cat="' + o + '"><img src="' + IMG(co.img, 160) + '" alt="' + esc(seoAlt(co)) + '"><span><b>' + esc(co.name) + '</b><small>' + co.count + (o === 'drinks' || o === 'mojitoes' ? ' drinks' : ' dishes') + ' →</small></span></button>'; }).join('') + '</div></div>' +
+        '<div class="mp-also"><small class="mp-also-hd">ALSO EXPLORE</small><div class="mp-also-row">' + also.map(function (o) { var co = CAT[o]; return '<button class="mp-also-card" data-cat="' + o + '"><img src="' + IMG(co.img, 160) + '" alt="' + esc(seoAlt(co)) + '"><span><b>' + esc(co.name) + '</b><small>' + co.count + (o === 'drinks' || o === 'mojitoes' || o === 'shakes' ? ' drinks' : ' dishes') + ' →</small></span></button>'; }).join('') + '</div></div>' +
         '</div><div class="mp-photo" id="mpPhoto"><div class="pf"><img id="mpSlideImg" draggable="false" ' + (star ? 'data-dish="' + star.id + '" ' : '') + 'src="' + IMG(star ? star.img : c.img, 1100) + '" alt="' + esc(seoAlt(star || c)) + '">' + STEAM + '</div>' +
         (star && list.length > 1 ? (function () { var si = Math.max(0, list.indexOf(star)), nxItem = list[(si + 1) % list.length]; return '<button type="button" class="mp-loved" id="mpLoved"><img src="' + IMG(nxItem.img) + '" alt="' + esc(seoAlt(nxItem)) + '"><span><small>UP NEXT · ' + (((si + 1) % list.length) + 1) + '/' + list.length + '</small><b>' + esc(nxItem.name) + '</b><em>' + money(nxItem.price) + '</em></span></button>'; })() : (star ? '<button type="button" class="mp-loved" id="mpLoved" data-dish="' + star.id + '"><img src="' + IMG(star.img) + '" alt="' + esc(seoAlt(star)) + '"><span><small>TRY FIRST</small><b>' + esc(star.name) + '</b><em>' + money(star.price) + '</em></span></button>' : '')) +
         '</div></div></section>' +
@@ -393,6 +403,30 @@
         '<button class="mp-nx" data-cat="' + nx + '" data-m="' + momentOf(nx) + '"><img src="' + IMG(CAT[nx].img, 300) + '" alt="' + esc(seoAlt(CAT[nx])) + '"><span><small>Next up · ' + esc(MOM[momentOf(nx)].name) + '</small><b>' + esc(CAT[nx].name) + '</b></span>' + icon('arrow', 22) + '</button></div>';
     }
     var mpOpen = false, mpCat = null, mpN = 0, mpSlideTimer = null;
+    function updateCategoryScroll() {
+      var track = $('#mpCategoryList');
+      if (!track) return;
+      var bar = track.parentElement, max = track.scrollWidth - track.clientWidth;
+      $('[data-cat-scroll="-1"]', bar).disabled = track.scrollLeft <= 1;
+      $('[data-cat-scroll="1"]', bar).disabled = track.scrollLeft >= max - 1;
+    }
+    function initCategoryScroll() {
+      var track = $('#mpCategoryList');
+      if (!track) return;
+      $$('[data-cat-scroll]', track.parentElement).forEach(function (button) {
+        button.addEventListener('click', function () {
+          track.scrollBy({ left: Number(button.dataset.catScroll) * track.clientWidth * .75, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+      track.addEventListener('scroll', updateCategoryScroll, { passive: true });
+      requestAnimationFrame(function () {
+        var active = $('.mp-pill.on', track);
+        if (active) track.scrollLeft += active.getBoundingClientRect().left - track.getBoundingClientRect().left - (track.clientWidth - active.offsetWidth) / 2;
+        updateCategoryScroll();
+      });
+      if (document.fonts) document.fonts.ready.then(updateCategoryScroll);
+    }
+    window.addEventListener('resize', updateCategoryScroll, { passive: true });
     function initMpSlider(id) {
       if (mpSlideTimer) { clearInterval(mpSlideTimer); mpSlideTimer = null; }
       var list = id === 'vegan' ? MENU.items.filter(function (it) { return it.vegan; }) : MENU.items.filter(function (it) { return it.cat === id; });
@@ -461,7 +495,7 @@
       var draw = function () {
         mpCat = id; $('#mpView').innerHTML = renderCat(id);
         pg.dataset.m = momentOf(id); pg.scrollTop = 0;
-        applyFilters(); reveal($('#mpView')); bindScene(); initMpSlider(id);
+        applyFilters(); reveal($('#mpView')); bindScene(); initMpSlider(id); initMpAos(); initCategoryScroll();
         requestAnimationFrame(function () { pg.classList.remove('swap'); });
       };
       if (first) { mpOpen = true; lock(true); draw(); pg.classList.add('on'); }
@@ -503,6 +537,23 @@
       if (mpOpen) { closeMp(true); return; }
       if (guardOn && !st.g && !st.layer) { guardOn = false; toast('<span>Swipe back again to leave Zahraan’s Kitchen</span>'); }
     });
+    function initMpAos() {
+      var pg = $('#mpage'); if (!pg) return;
+      var els = $$('[data-aos]', pg);
+      els.forEach(function (el) { el.classList.remove('aos-animate'); });
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('aos-animate'); });
+        return;
+      }
+      if (pg._aosObs) pg._aosObs.disconnect();
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('aos-animate'); obs.unobserve(en.target); }
+        });
+      }, { root: pg, threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      pg._aosObs = obs;
+      els.forEach(function (el) { obs.observe(el); });
+    }
     function bindScene() {
       var hero = $('#mpHero'); if (!hero || reduce) return;
       hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
@@ -561,7 +612,6 @@
         (tags || it.price > 0 ? '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">' + (it.price > 0 ? '<span class="price">' + money(it.price) + '</span>' : '') + tags + '</div>' : '') +
         '<p class="desc">' + esc(it.desc) + '</p>' +
         (portions.length ? '<span class="label">Select Portion</span><div class="sheet-heat" id="sheetPortion">' + portions.map(function (p) { return '<button type="button" data-sp="' + esc(p) + '"' + (p === defPortion ? ' class="on"' : '') + '>' + esc(p) + '</button>'; }).join('') + '</div>' : '') +
-        (it.heat ? '<span class="label">Spice Level</span><div class="sheet-heat" id="sheetHeat">' + HEAT.map(function (h, i) { return '<button type="button" data-sh="' + i + '"' + (i === sheetState.heat ? ' class="on"' : '') + '>' + h + '</button>'; }).join('') + '</div>' : '') +
         '<div class="sheet-order"><button class="btn btn--wa" id="sheetWa">' + icon('wa', 16) + ' Order Now</button><button class="btn" id="sheetAdd">' + icon('plus', 16) + ' Add to Plate' + mp(it.price, ' · ') + '</button><button type="button" class="icon-btn sheet-fav fav' + (favs.indexOf(id) >= 0 ? ' on' : '') + '" data-fav="' + id + '" aria-label="Save to favorites" aria-pressed="' + (favs.indexOf(id) >= 0 ? 'true' : 'false') + '">' + icon('heart', 20) + '</button></div>' +
         '</div>';
       tilt($('#sheet .media'));
@@ -604,7 +654,7 @@
     }
     function addToBag(id, qty, heat, note, fromEl) {
       var it = BYID[id]; if (!it) return;
-      heat = it.heat ? (heat == null ? heatPref : heat) : null;
+      heat = null;
       var line = bag.filter(function (l) { return l.id === id && l.heat === heat && (l.note || '') === (note || ''); })[0];
       if (line) line.qty += qty; else bag.push({ id: id, qty: qty, heat: heat, note: note || '' });
       saveBag();
@@ -670,9 +720,10 @@
             h = '<div class="empty-bag"><img src="' + IMG('img/logo/zahraan-logo.png') + '" alt="Zahraan" style="width:120px;height:auto;opacity:.85;margin:0 auto 14px"><p style="font:600 26px var(--serif);color:var(--green)">Your order is empty</p><p style="margin-top:8px">Pick something from the menu and it will wait for you here.</p><button class="btn" style="margin-top:20px" data-go="menu" data-close>Browse the menu</button></div>';
           } else {
             h = bag.map(function (l, i) { var it = BYID[l.id]; return '<div class="line"><img src="' + IMG(it.img) + '" alt=""><div><h5>' + esc(it.name) + '</h5><small>' + (l.heat != null ? HEAT[l.heat] + (it.price > 0 ? ' · ' : '') : '') + money(it.price) + (l.note ? ' · “' + esc(l.note) + '”' : '') + '</small><div class="qty"><button data-lq="' + i + '" data-d="-1" aria-label="Less">−</button><span>' + l.qty + '</span><button data-lq="' + i + '" data-d="1" aria-label="More">+</button></div></div><div class="pr">' + money(it.price * l.qty) + '</div></div>'; }).join('');
-            var have = bag.map(function (l) { return BYID[l.id].cat; });
-            var ups = ['mango-juice', 'lemon-mojito', 'strawberry-mojito', 'chikku-shake', 'kunafa', 'royal-falooda'].map(function (k) { return BYIMG[k]; }).filter(function (u) { return u && !bag.some(function (l) { return l.id === u.id; }); }).slice(0, 4);
-            if (have.indexOf('drinks') < 0 || have.indexOf('desserts') < 0) h += '<span class="label">Complete your meal</span><div class="upsell">' + ups.map(function (p) { return '<button data-add="' + p.id + '"><img src="' + IMG(p.img) + '" alt="">' + esc(p.name) + mp(p.price, ' · ') + ' ' + icon('plus', 14) + '</button>'; }).join('') + '</div>';
+            var allMenu = (MENU && MENU.items ? MENU.items : []).filter(function (u) { return u && !bag.some(function (l) { return l.id === u.id; }); });
+            h += '<span class="label">Add more from menu</span>' +
+              '<input type="search" id="bagMenuSearch" placeholder="Search dishes to add…" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;font:13.5px var(--sans);background:#fff">' +
+              '<div class="upsell" id="bagMenuList">' + allMenu.map(function (p) { return '<button data-add="' + p.id + '" data-name="' + esc(p.name.toLowerCase()) + '"><img src="' + IMG(p.img) + '" alt="">' + esc(p.name) + mp(p.price, ' · ') + ' ' + icon('plus', 14) + '</button>'; }).join('') + '</div>';
             ft = sumHtml(false) + '<button class="btn btn--wa btn--block" data-step="wa" style="margin-top:16px">' + icon('wa', 16) + ' Order on WhatsApp' + mp(subtotal(), ' · ') + '</button><button class="btn btn--line btn--block" data-step="how" style="margin-top:10px">Other options (Counter / Pickup)</button>';
           }
         } else if (s === 'how') {
@@ -699,9 +750,11 @@
         } else if (s === 'details' || s === 'wa') {
           title = s === 'wa' ? 'Order on WhatsApp' : 'Pickup details';
           var sl = slots(); if (!flow.time) flow.time = sl[0] && sl[0].label;
-          h = '<span class="label" style="margin-top:4px">Pickup time</span><div class="slots">' + sl.map(function (x) { return '<button data-slot="' + esc(x.label) + '"' + (x.label === flow.time ? ' class="on"' : '') + '>' + esc(x.label) + '</button>'; }).join('') + '</div>' +
-            inp('name', 'Your name', 'text', 'First and last name') + '<div class="row2">' + inp('phone', 'Mobile', 'tel', 'For order updates') + inp('email', 'Email (optional)', 'email', 'For your receipt') + '</div>' +
-            inp('notes', 'Notes for the kitchen', 'textarea', 'Allergies, extra chutney, cutlery…');
+          h = '<p class="note-demo" style="margin:0 0 12px;color:#0b331d;background:#f4efe2;border-left:3px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:13px"><b>Note:</b> Please use your WhatsApp number to get the order details.</p>' +
+            '<span class="label" style="margin-top:4px">Pickup time</span><div class="slots">' + sl.map(function (x) { return '<button data-slot="' + esc(x.label) + '"' + (x.label === flow.time ? ' class="on"' : '') + '>' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+            inp('name', 'Your name *', 'text', 'First and last name') +
+            inp('phone', 'Mobile (WhatsApp number) *', 'tel', 'Enter your WhatsApp number') +
+            inp('notes', 'Custom message (optional)', 'textarea', 'Any special request or note…');
           ft = sumHtml(true) + (s === 'wa' ? '<a class="btn btn--wa btn--block" id="sendWa" target="_blank" rel="noopener" style="margin-top:16px">' + icon('wa') + ' Send order on WhatsApp</a>' : '<button class="btn btn--block" data-step="pay" style="margin-top:16px">Continue to payment</button>');
         } else if (s === 'dd') {
           title = 'Delivery by DoorDash';
@@ -768,13 +821,34 @@
         }
       } else if (flow.name === 'more') {
         title = 'More';
-        h = '<div class="opts">' + [['reserve', 'cal', 'Book a table', 'Call or email us'], ['catering', 'cloche', 'Catering', 'Call us with the date and headcount'], ['favs', 'heart', 'My Favorites', 'Your saved dishes'], ['go:cat-vegan', 'leaf', 'Vegan menu', 'Dishes with no dairy or ghee'], ['go:story', 'heart', 'Our story', 'The passion in every plate'], ['go:visit', 'pin', 'Visit & hours', 'Map, hours, directions']].map(function (x) { return '<button class="opt" data-more="' + x[0] + '"><span class="oi">' + icon(x[1], 22) + '</span><span><b>' + x[2] + '</b><small>' + x[3] + '</small></span></button>'; }).join('') + '</div>';
+        h = '<div class="opts">' + [['reserve', 'cal', 'Book a table', 'Call or email us'], ['catering', 'cloche', 'Catering', 'Call us with the date and headcount'], ['favs', 'heart', 'My Favorites', 'Your saved dishes'], ['go:cat-vegan', 'leaf', 'Vegan menu', 'Dishes with no dairy or ghee'], ['go:amenities', 'home', 'Amenities', 'Dine in, takeaway, reservations & events'], ['go:reviews', 'heart', 'Reviews', 'Read reviews & share your experience'], ['go:story', 'heart', 'Our story', 'The passion in every plate'], ['go:visit', 'pin', 'Visit & hours', 'Map, hours, directions']].map(function (x) { return '<button class="opt" data-more="' + x[0] + '"><span class="oi">' + icon(x[1], 22) + '</span><span><b>' + x[2] + '</b><small>' + x[3] + '</small></span></button>'; }).join('') + '</div>';
         ft = '<a class="btn btn--block" href="' + telHref() + '">' + icon('phone', 16) + ' Call ' + esc(BIZ.phone) + '</a>';
       }
       d.innerHTML = '<div class="dr-hd">' + (back ? '<button class="icon-btn" data-step="' + back + '" aria-label="Back">' + icon('back') + '</button>' : '<span></span>') + '<h3>' + title + '</h3><button class="icon-btn" data-close aria-label="Close">' + icon('x') + '</button></div>' + (steps || '') + '<div class="dr-body">' + h + '</div>' + (ft ? '<div class="dr-ft">' + ft + '</div>' : '');
       $$('.inp input, .inp textarea, .inp select', d).forEach(function (e) { if (flow.form[e.name] != null) e.value = flow.form[e.name]; e.addEventListener('input', function () { flow.form[e.name] = e.value; e.closest('.inp').classList.remove('bad'); }); });
-      var sw = $('#sendWa', d); if (sw) sw.addEventListener('click', function () {
-        sw.href = waUrl(orderText('Pickup: ' + (flow.time || 'ASAP') + (flow.form.name ? '\nName: ' + flow.form.name : '') + (flow.form.phone ? '\nPhone: ' + flow.form.phone : '') + (flow.form.notes ? '\nNotes: ' + flow.form.notes : '')));
+      var bms = $('#bagMenuSearch', d); if (bms) bms.addEventListener('input', function () {
+        var q = bms.value.trim().toLowerCase();
+        $$('#bagMenuList button', d).forEach(function (b) { b.style.display = (!q || (b.dataset.name || '').indexOf(q) >= 0) ? '' : 'none'; });
+      });
+      var sw = $('#sendWa', d); if (sw) sw.addEventListener('click', function (e) {
+        if (!valid(['name', 'phone'])) { e.preventDefault(); return; }
+        var nm = (flow.form.name || '').trim();
+        var ph = (flow.form.phone || '').trim();
+        var note = (flow.form.notes || '').trim();
+        var ordId = 'ZHR-' + String(Date.now()).slice(-4);
+        var orders = store.get('ak-orders', []);
+        orders.unshift({
+          id: ordId,
+          name: nm,
+          phone: ph,
+          notes: note,
+          pickupTime: flow.time || 'ASAP',
+          items: bag.map(function (l) { var it = BYID[l.id]; return { id: l.id, name: it ? it.name : l.id, qty: l.qty, note: l.note || '' }; }),
+          createdAt: new Date().toISOString(),
+          status: 'Pending'
+        });
+        store.set('ak-orders', orders);
+        sw.href = waUrl(orderText('Order ID: #' + ordId + '\nPickup: ' + (flow.time || 'ASAP') + '\nName: ' + nm + '\nWhatsApp: ' + ph + (note ? '\nMessage: ' + note : '')));
       });
     }
     function opt(v, ic, b, s) { return '<button class="opt' + (flow.how === v ? ' on' : '') + '" data-how="' + v + '"><span class="oi">' + icon(ic, 22) + '</span><span><b>' + b + '</b><small>' + s + '</small></span></button>'; }
@@ -1069,7 +1143,7 @@
       if (t.closest('#spPrev')) { var r = $('#rail'); if (r) r.scrollBy({ left: -Math.max(280, r.clientWidth * 0.75), behavior: 'smooth' }); return; }
       if (t.closest('#spNext')) { var r2 = $('#rail'); if (r2) r2.scrollBy({ left: Math.max(280, r2.clientWidth * 0.75), behavior: 'smooth' }); return; }
       var mgBtn = t.closest('[data-mg]'); if (mgBtn) { var stg = mgBtn.closest('.mg-stage'), sl = stg && $('.mg-slider', stg); if (sl) sl.scrollBy({ left: (+mgBtn.dataset.mg) * Math.max(260, sl.clientWidth * 0.78), behavior: 'smooth' }); return; }
-      var mgMore = t.closest('[data-mg-more]'); if (mgMore) { var scope = mgMore.closest('.mg-wrap, .fm-sec'), mw = scope && (scope.classList.contains('mg-wrap') ? scope : $('.mg-wrap', scope)); if (mw) { var exp = mw.classList.toggle('is-expanded'), lbl = mgMore.dataset.label || 'Dishes'; mgMore.textContent = exp ? 'Show Slider ↑' : ('View All ' + lbl + ' →'); mgMore.setAttribute('aria-expanded', exp ? 'true' : 'false'); if (window.AOS) setTimeout(function () { AOS.refreshHard(); }, 60); } return; }
+      var mgMore = t.closest('[data-mg-more]'); if (mgMore) { var scope = mgMore.closest('.mg-wrap, .fm-sec'), mw = scope && (scope.classList.contains('mg-wrap') ? scope : $('.mg-wrap', scope)); if (mw) { var exp = mw.classList.toggle('is-expanded'), lbl = mgMore.dataset.label || 'Dishes'; mgMore.textContent = exp ? 'Show Slider ↑' : ('View All ' + lbl + ' →'); mgMore.setAttribute('aria-expanded', exp ? 'true' : 'false'); if (exp) { $$('.mg-slider [data-aos]', mw).forEach(function (el, idx) { el.classList.remove('mg-in'); el.style.setProperty('--d', ((idx % 4) * 0.07).toFixed(2) + 's'); void el.offsetWidth; el.classList.add('mg-in'); }); } else { $$('.mg-slider [data-aos]', mw).forEach(function (el) { el.classList.remove('mg-in'); }); } if (window.AOS) setTimeout(function () { AOS.refreshHard(); }, 60); } return; }
       if (t.closest('#scrollTopBtn')) { if (lenis) lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       var sp = t.closest('[data-sp]'); if (sp && sheetState) { sheetState.portion = sp.dataset.sp; sheetState.note = sp.dataset.sp; $$('#sheetPortion button').forEach(function (b) { b.classList.toggle('on', b === sp); }); return; }
       var sh = t.closest('[data-sh]'); if (sh && sheetState) { sheetState.heat = +sh.dataset.sh; $$('#sheetHeat button').forEach(function (b) { b.classList.toggle('on', b === sh); }); return; }
@@ -1078,7 +1152,11 @@
       if (add) { e.preventDefault(); e.stopPropagation(); if (add.classList.contains('addline')) { add.classList.add('done'); setTimeout(function () { add.classList.remove('done'); }, 1200); } var src = add.closest('.item, .sp-card, .pop, .upsell button'); addToBag(add.dataset.add, 1, null, '', src ? $('img', src) : null); if (layer === 'drawer') renderDrawer(); return; }
       if (t.closest('[data-close]') && !go) { closeLayer(); return; }
       if (go && go.dataset.go.indexOf('cat-') === 0) { e.preventDefault(); openCat(go.dataset.go.slice(4)); return; }
-      if (t.closest('[data-mp-close]')) { closeMp(); return; }
+      if (t.closest('[data-mp-close]')) {
+        if (IN_PAGES && /\/menu\.html$/i.test(location.pathname)) { closeMp(); setTimeout(function () { scrollToId('full-menu'); }, 80); }
+        else { location.href = PAGE_PFX + 'menu.html#full-menu'; }
+        return;
+      }
       if (!t.closest('.msearch')) { var sr = $('#sres'); if (sr) sr.classList.remove('on'); }
       if (go) { e.preventDefault(); var g = go.dataset.go; if (mpOpen) closeMp(); closeLayer(); setTimeout(function () { scrollToId(g === 'cat-ghee' ? 'cat-ghee' : g); }, layer ? 300 : 0); $$('#tabbar a').forEach(function (a) { a.classList.toggle('on', a.dataset.go === g); }); return; }
       if (open) { e.preventDefault(); var o = open.dataset.open; if (o === 'bag') openFlow('bag', 'bag'); else openFlow(o); return; }
@@ -1279,7 +1357,7 @@
       var ga = $('#gheeArt'); if (ga && sh.hotspots) { $$('.hot', ga).forEach(function (h) { h.remove(); }); ga.insertAdjacentHTML('beforeend', sh.hotspots.filter(function (h) { return BYID[h.dish]; }).map(function (h) { return '<button class="hot' + (+h.x > 70 ? ' l' : '') + '" style="left:' + (+h.x) + '%;top:' + (+h.y) + '%" data-dish="' + esc(h.dish) + '"><i></i><span>' + esc(h.label || BYID[h.dish].name) + '<b></b></span></button>'; }).join('')); }
       // banquet features + reviews
       var bf = $('#bqList'), bq = H.banquet || {}; if (bf && bq.features) bf.innerHTML = bq.features.map(function (f, i) { return '<div class="bq-it fx" style="--d:' + (.16 + i * .06).toFixed(2) + 's"><span>' + ('0' + (i + 1)).slice(-2) + '</span><b>' + esc(f.title || '') + '</b><p>' + esc(f.text || '') + '</p></div>'; }).join('');
-      var rs = $('#reviews'), showRv = !!(H.reviews || {}).show; if (rs) { rs.classList.toggle('solo', !showRv); rs.firstElementChild.hidden = !showRv; }
+      var rs = $('#reviews'), showRv = !!(H.reviews || {}).show; if (rs && rs.dataset.reviewSource !== 'google') { rs.classList.toggle('solo', !showRv); rs.firstElementChild.hidden = !showRv; }
       var rc = $('#rvCards'), rv = H.reviews || {}; if (rc && rv.cards) rc.innerHTML = rv.cards.map(function (c, i) { return '<div class="rc fx" style="--d:' + (i * .08).toFixed(2) + 's"><div class="stars" style="font-size:14px">★★★★★</div><p>' + esc(c.text || '') + '</p><span>— ' + esc(c.name || '') + '</span></div>'; }).join('');
       // counts that follow the menu
       var q = $('#q'); if (q) q.placeholder = 'Search all ' + items.length + ' dishes: dosa, biryani, vegan…';
@@ -1322,6 +1400,33 @@
         document.documentElement.classList.add('app-ready');
       });
     }
+    // ================= drag-to-slide for menu sliders (.mg-slider) =================
+    (function initMgDrag() {
+      var dragEl = null, startX = 0, startScroll = 0, moved = false, suppressClick = false;
+      document.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        var sl = e.target.closest('.mg-wrap:not(.is-expanded) .mg-slider');
+        if (!sl || e.target.closest('button, a')) return;
+        dragEl = sl; startX = e.pageX; startScroll = sl.scrollLeft; moved = false;
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (!dragEl) return;
+        var dx = e.pageX - startX;
+        if (!moved && Math.abs(dx) > 6) { moved = true; dragEl.classList.add('is-dragging'); }
+        if (moved) { e.preventDefault(); dragEl.scrollLeft = startScroll - dx * 1.15; }
+      });
+      window.addEventListener('mouseup', function () {
+        if (!dragEl) return;
+        dragEl.classList.remove('is-dragging');
+        if (moved) { suppressClick = true; setTimeout(function () { suppressClick = false; }, 120); }
+        dragEl = null; moved = false;
+      });
+      document.addEventListener('click', function (e) {
+        if (suppressClick && e.target.closest('.mg-slider')) {
+          e.preventDefault(); e.stopPropagation(); suppressClick = false;
+        }
+      }, true);
+    })();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { start(); }); else start();
     window.ZahraanApp = { table: function () { return TABLE; }, useScan: function (t) { return useScan(t); }, BIZ: BIZ, open: openDish, flow: function (n, s) { openFlow(n, s); }, bag: function () { return bag; }, jump: function (id) { var t = document.getElementById(id); if (!t) return; var y = t.getBoundingClientRect().top + window.scrollY - 70; if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); } };
   })();

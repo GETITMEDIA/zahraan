@@ -44,7 +44,7 @@ function readBody(req) {
 function listImages() {
   const dirs = [
     'Food-Menu/Biriyani', 'Food-Menu/Non-veg', 'Food-Menu/North Indian', 'Food-Menu/Salad',
-    'Food-Menu/Soups', 'Food-Menu/South-Indian', 'Food-Menu/Starters', 'Food-Menu/Tandoor and Breads',
+    'Food-Menu/Soups', 'Food-Menu/South-Indian', 'Food-Menu/Starters', 'Food-Menu/sea-foods', 'Food-Menu/Tandoor and Breads',
     'Food-Menu/Turkish', 'Food-Menu/veg', 'Food-Menu/desserts', 'Food-Menu/ice-creams-and-shakes',
     'Food-Menu/juice', 'Food-Menu/mojito', 'img/hotel-images', 'img/hero3', 'img/p'
   ];

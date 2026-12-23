@@ -14,13 +14,26 @@
 </head>
 
 <body>
+  <div id="admLock" style="position:fixed;inset:0;z-index:9999;background:#f7f4ec;display:grid;place-items:center;padding:20px">
+    <form id="admLockForm" style="background:#fff;padding:32px 28px;border-radius:20px;box-shadow:0 20px 50px -20px rgba(11,51,29,.22);max-width:380px;width:100%;display:grid;gap:14px;text-align:center">
+      <img src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan" style="height:44px;width:auto;margin:0 auto">
+      <h2 style="margin:0;color:#0b331d;font-size:22px">Admin Access</h2>
+      <p style="margin:0;font-size:13.5px;color:#5c584e">Enter the admin password to manage dishes and orders.</p>
+      <input id="admPassInput" type="password" placeholder="Enter password" autocomplete="current-password" required style="padding:11px 14px;border:1px solid #d7d2c6;border-radius:12px;font:14px inherit">
+      <div id="admLockErr" style="color:#b42318;font-size:13px;display:none">Incorrect password. Please try again.</div>
+      <button type="submit" class="btn btn-gold" style="width:100%">Unlock Admin</button>
+    </form>
+  </div>
   <header>
     <div class="brand">
       <img class="st-26" src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry">
       <span>Dishes Admin</span>
     </div>
-    <nav class="adm-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="menu.html">Menu</a><a href="spice-map.html">Spice Map</a><a href="about.html">Our Story</a><a href="visit.html">Visit</a></nav>
+    <nav class="adm-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="menu.html">Menu</a><a
+        href="spice-map.html">Spice Map</a><a href="about.html">Our Story</a><a href="visit.html">Contact</a></nav>
     <div class="top-actions">
+      <button class="btn btn-line" id="tabMenuBtn">Menu Items</button>
+      <button class="btn btn-light" id="tabOrdersBtn">Orders (<span id="ordCountBadge">0</span>)</button>
       <a class="btn btn-line" href="../index.html">← View Website</a>
       <button class="btn btn-gold" id="addBtn">+ Add New Dish</button>
     </div>
@@ -34,7 +47,36 @@
     </div>
     <div class="cats" id="catPills"></div>
     <div class="grid" id="dishGrid"></div>
+    <section id="ordersSection" hidden>
+      <div class="grid" id="ordersGrid"></div>
+    </section>
   </main>
+
+  <footer style="margin-top:48px;padding:20px 28px;background:#0b331d;color:#f7f4ec;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px">
+    <img src="../assets/images/img/logo/zahraan-logo.png" alt="Zahraan" style="height:28px;width:auto;filter:brightness(0) invert(1)">
+    <span>© <span id="admYr"></span> Zahraan · Every plate, crafted with tradition.</span>
+  </footer>
+
+  <div class="modal-bg" id="waPreviewBg">
+    <div class="modal" style="max-width:520px">
+      <div class="modal-hd">
+        <h2>Confirm Order &amp; Send WhatsApp</h2>
+        <button type="button" class="btn btn-light" id="closeWaPreview">✕</button>
+      </div>
+      <div style="display:grid;gap:12px;margin-top:12px">
+        <label style="display:grid;gap:6px;font-weight:600;font-size:13px">Approx. Time to Prepare Meal
+          <input id="waPrepTime" type="text" value="25 mins" placeholder="e.g. 25 mins" style="padding:10px 12px;border:1px solid #d7d2c6;border-radius:10px;font:14px inherit">
+        </label>
+        <label style="display:grid;gap:6px;font-weight:600;font-size:13px">WhatsApp Message Preview
+          <textarea id="waMsgPreview" rows="10" style="padding:10px 12px;border:1px solid #d7d2c6;border-radius:10px;font:13.5px/1.5 inherit"></textarea>
+        </label>
+      </div>
+      <div class="modal-ft" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <button type="button" class="btn btn-light" id="cancelWaPreview">Cancel</button>
+        <a class="btn btn-gold" id="confirmWaSend" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-bg" id="modalBg">
     <form class="modal" id="dishForm">
@@ -89,6 +131,7 @@
       let editingId = null;
 
       const $ = s => document.querySelector(s);
+      if ($('#admYr')) $('#admYr').textContent = new Date().getFullYear();
       const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('dish-' + Date.now());
 
@@ -111,7 +154,8 @@
           } catch (e) {
             const fallback = window.SITE_CONTENT || await fetch('../assets/data/content.json').then(r => r.json());
             categories = fallback.categories || [];
-            items = JSON.parse(localStorage.getItem('ak-admin-items') || 'null') || fallback.items || [];
+            const saved = JSON.parse(localStorage.getItem('ak-admin-items') || 'null');
+          items = (Array.isArray(saved) && saved.length) ? saved : (fallback.items || []);
           }
           try {
             const imgRes = await fetch('/api/images');
@@ -129,7 +173,8 @@
         } else {
           const fallback = window.SITE_CONTENT || { categories: [], items: [] };
           categories = fallback.categories || [];
-          items = JSON.parse(localStorage.getItem('ak-admin-items') || 'null') || fallback.items || [];
+          const saved = JSON.parse(localStorage.getItem('ak-admin-items') || 'null');
+          items = (Array.isArray(saved) && saved.length) ? saved : (fallback.items || []);
         }
         populateCats();
         render();
@@ -235,7 +280,7 @@
         } else {
           f.img.value = '../assets/images/img/hotel-images/hotel-images_01.webp';
         }
-        $('#imgPreview').src = f.img.value || '../assets/images/img/hotel-images/hotel-images_01.webp';
+        $('#imgPreview').src = resolveAdminImg(f.img.value);
         $('#modalBg').classList.add('open');
       }
 
@@ -248,14 +293,20 @@
       $('#cancelBtn').addEventListener('click', closeModal);
       $('#modalBg').addEventListener('click', e => { if (e.target === $('#modalBg')) closeModal(); });
 
+      function resolveAdminImg(src) {
+        const s = (src || '').trim();
+        if (!s) return '../assets/images/placeholder.jpg';
+        return /^(https?:|data:|\/|\.\.\/)/.test(s) ? s : '../assets/images/' + s;
+      }
+
       $('#imgPicker').addEventListener('change', e => {
         if (e.target.value) {
           $('#imgInput').value = e.target.value;
-          $('#imgPreview').src = e.target.value;
+          $('#imgPreview').src = resolveAdminImg(e.target.value);
         }
       });
       $('#imgInput').addEventListener('input', e => {
-        $('#imgPreview').src = e.target.value || '../assets/images/img/hotel-images/hotel-images_01.webp';
+        $('#imgPreview').src = resolveAdminImg(e.target.value);
       });
 
       $('#searchInput').addEventListener('input', e => { query = e.target.value; render(); });
@@ -320,6 +371,114 @@
         render();
         await persist();
       });
+
+      // ================= Admin Password Gate =================
+      const ADM_PASS = 'Zahraan@123';
+      const lockEl = $('#admLock');
+      if (sessionStorage.getItem('ak-adm-ok') === '1') {
+        lockEl.style.display = 'none';
+      }
+      $('#admLockForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if ($('#admPassInput').value === ADM_PASS) {
+          sessionStorage.setItem('ak-adm-ok', '1');
+          lockEl.style.display = 'none';
+        } else {
+          $('#admLockErr').style.display = 'block';
+          $('#admPassInput').select();
+        }
+      });
+
+      // ================= Orders & WhatsApp Confirmation =================
+      let activeOrderId = null;
+      function getOrders() {
+        try { return JSON.parse(localStorage.getItem('ak-orders') || '[]'); } catch (e) { return []; }
+      }
+      function saveOrders(list) {
+        try { localStorage.setItem('ak-orders', JSON.stringify(list)); } catch (e) {}
+      }
+      function buildWaConfirmMsg(ord, prep) {
+        const lines = (ord.items || []).map(it => `• ${it.qty} × ${it.name}${it.note ? ' [' + it.note + ']' : ''}`).join('\n');
+        return `Hi ${ord.name || 'Guest'},\n\nThank you for ordering with Zahraan!\nYour order #${ord.id} has been confirmed.\n\nItems:\n${lines}\n\nPickup: ${ord.pickupTime || 'ASAP'}\nApprox. time to prepare your meal: ${prep || '25 mins'}\n\nThanks & Regards,\nZahraan Restaurant, Puducherry`;
+      }
+      function customerWaUrl(phone, msg) {
+        const digits = String(phone || '').replace(/\D+/g, '');
+        const num = digits.length === 10 ? '91' + digits : digits;
+        return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+      }
+      function renderOrders() {
+        const list = getOrders();
+        $('#ordCountBadge').textContent = list.length;
+        const grid = $('#ordersGrid');
+        if (!list.length) {
+          grid.innerHTML = '<div class="card" style="padding:28px;text-align:center;grid-column:1/-1"><h3>No WhatsApp orders yet</h3><p style="margin-top:6px;opacity:.75">When a customer clicks "Send order on WhatsApp", their order will appear here.</p></div>';
+          return;
+        }
+        grid.innerHTML = list.map(ord => `
+          <article class="card" style="padding:18px;display:grid;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong style="font-size:16px">#${esc(ord.id)}</strong>
+              <span class="pill" style="background:${ord.status === 'Confirmed' ? '#0b331d' : '#b89446'};color:#fff">${esc(ord.status || 'Pending')}</span>
+            </div>
+            <div><b>${esc(ord.name)}</b> · <a href="tel:${esc(ord.phone)}">${esc(ord.phone || 'No mobile')}</a></div>
+            <div style="font-size:12.5px;opacity:.75">Pickup: ${esc(ord.pickupTime || 'ASAP')} · ${new Date(ord.createdAt).toLocaleString()}</div>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px">${(ord.items || []).map(it => `<li>${it.qty} × ${esc(it.name)}${it.note ? ' (' + esc(it.note) + ')' : ''}</li>`).join('')}</ul>
+            <div style="display:flex;gap:8px;margin-top:4px">
+              <button type="button" class="btn btn-gold" data-wa-ord="${esc(ord.id)}" style="flex:1">Confirm &amp; Send WhatsApp</button>
+              <button type="button" class="btn btn-light" data-del-ord="${esc(ord.id)}">✕</button>
+            </div>
+          </article>
+        `).join('');
+      }
+      function switchAdminTab(tab) {
+        const isOrd = tab === 'orders';
+        $('#dishGrid').hidden = isOrd;
+        $('#catPills').hidden = isOrd;
+        $('.toolbar').hidden = isOrd;
+        $('#ordersSection').hidden = !isOrd;
+        if (isOrd) renderOrders();
+      }
+      $('#tabMenuBtn').addEventListener('click', () => switchAdminTab('menu'));
+      $('#tabOrdersBtn').addEventListener('click', () => switchAdminTab('orders'));
+      $('#ordersGrid').addEventListener('click', e => {
+        const waBtn = e.target.closest('[data-wa-ord]');
+        if (waBtn) {
+          const ord = getOrders().find(o => o.id === waBtn.dataset.waOrd);
+          if (!ord) return;
+          activeOrderId = ord.id;
+          $('#waPrepTime').value = '25 mins';
+          const msg = buildWaConfirmMsg(ord, '25 mins');
+          $('#waMsgPreview').value = msg;
+          $('#confirmWaSend').href = customerWaUrl(ord.phone, msg);
+          $('#waPreviewBg').classList.add('open');
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-ord]');
+        if (delBtn) {
+          saveOrders(getOrders().filter(o => o.id !== delBtn.dataset.delOrd));
+          renderOrders();
+        }
+      });
+      $('#waPrepTime').addEventListener('input', () => {
+        const ord = getOrders().find(o => o.id === activeOrderId);
+        if (!ord) return;
+        const msg = buildWaConfirmMsg(ord, $('#waPrepTime').value);
+        $('#waMsgPreview').value = msg;
+        $('#confirmWaSend').href = customerWaUrl(ord.phone, msg);
+      });
+      $('#waMsgPreview').addEventListener('input', () => {
+        const ord = getOrders().find(o => o.id === activeOrderId);
+        if (!ord) return;
+        $('#confirmWaSend').href = customerWaUrl(ord.phone, $('#waMsgPreview').value);
+      });
+      $('#confirmWaSend').addEventListener('click', () => {
+        const list = getOrders().map(o => o.id === activeOrderId ? Object.assign({}, o, { status: 'Confirmed' }) : o);
+        saveOrders(list);
+        setTimeout(() => { $('#waPreviewBg').classList.remove('open'); renderOrders(); }, 150);
+      });
+      $('#closeWaPreview').addEventListener('click', () => $('#waPreviewBg').classList.remove('open'));
+      $('#cancelWaPreview').addEventListener('click', () => $('#waPreviewBg').classList.remove('open'));
+      $('#ordCountBadge').textContent = getOrders().length;
 
       loadData();
     })();

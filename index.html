@@ -49,6 +49,10 @@
       <path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6.5M10.5 6.5h3" fill="none" stroke="currentColor" stroke-width="1.6"
         stroke-linecap="round" />
     </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
     <symbol id="i-cal" viewBox="0 0 24 24">
       <rect x="4" y="5.5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
       <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -153,7 +157,7 @@
             </svg></a>
           <nav><a href="index.html" class="on">Home</a><a href="pages/menu.html">Menu</a><a
               href="pages/spice-map.html">Spice Map</a><a href="pages/about.html">Our Story</a><a
-              href="pages/visit.html">Visit</a></nav>
+              href="pages/visit.html">Contact</a></nav>
           <a class="logo" href="index.html" aria-label="Zahraan home"><img data-ak-logo
               src="assets/images/img/logo/zahraan-logo.png" alt="Zahraan - non-veg hotel in Pondicherry"></a>
           <div class="act"><button class="icon-btn fav-nav-btn" id="favBtn" data-open="favs" aria-label="Favorites"><svg
@@ -379,30 +383,44 @@
       </div>
     </section>
 
-    <section class="rv solo" id="reviews" data-aos="zoom-in">
+    <section class="sec amenities" id="amenities" aria-labelledby="amenitiesTitle">
+      <div class="container">
+        <div class="sec-hd">
+          <div><p class="kicker">Amenities</p><h2 class="h2" id="amenitiesTitle">Make yourself <em>at home.</em></h2></div>
+          <p class="lede">A meal with family, a quick takeaway or a celebration with your favourite people. Plan your visit, your way.</p>
+        </div>
+        <div class="amenities-grid">
+          <article class="amenity-card"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg></span><h3>Dine In</h3><p>Settle in for a freshly served meal with family and friends.</p><a href="pages/menu.html">Explore the menu <span aria-hidden="true">&rarr;</span></a></article>
+          <article class="amenity-card"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-bag"/></svg></span><h3>Takeaway</h3><p>Enjoy your Zahraan favourites wherever you're headed next.</p><a href="pages/order.html">Start your order <span aria-hidden="true">&rarr;</span></a></article>
+          <article class="amenity-card"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg></span><h3>Table Reservations</h3><p>Make room for your next get-together. Request a table in advance.</p><button type="button" data-open="reserve">Book a table <span aria-hidden="true">&rarr;</span></button></article>
+          <article class="amenity-card"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></span><h3>Banquet Hall</h3><p>A space for birthdays, family occasions and special celebrations.</p><a href="tel:+918870073370">Enquire about the hall <span aria-hidden="true">&rarr;</span></a></article>
+          <article class="amenity-card"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg></span><h3>Catering</h3><p>Bring the flavours of Zahraan to your next gathering or event.</p><button type="button" data-open="catering">Plan your catering <span aria-hidden="true">&rarr;</span></button></article>
+          <article class="amenity-card"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><h3>Open Every Day</h3><p>Join us Monday to Sunday, from 11:00 AM to 11:00 PM.</p><a href="pages/visit.html">Find us &amp; get directions <span aria-hidden="true">&rarr;</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec guest-reviews" id="reviews" data-review-source="google" aria-labelledby="reviewsTitle">
       <div class="container">
         <div class="row">
           <div class="col-12">
-            <div class="st-16" hidden>
-              <p class="kicker fx" data-cms="home.reviews.kicker">What people say</p>
-              <div class="stars fx st-17">★★★★★</div>
-              <p class="fx st-18"><span class="ph" data-cms="home.reviews.quote">“Your best Google review will go here,
-                  in the guest's own
-                  words.”</span></p>
-              <p class="fx st-19" data-cms="home.reviews.note">Placeholder:
-                reviews will come from your Google or Yelp page. None are made up.</p>
-              <div class="rcards" id="rvCards">
-                <div class="rc fx">
-                  <div class="stars st-20">★★★★★</div>
-                  <p>Real review text from Google</p><span>— Guest name</span>
-                </div>
-                <div class="rc fx d-8">
-                  <div class="stars st-20">★★★★★</div>
-                  <p>Real review text from Yelp</p><span>— Guest name</span>
-                </div>
+            <div class="reviews-layout">
+              <div class="reviews-intro">
+                <p class="kicker">Reviews</p>
+                <h2 class="h2" id="reviewsTitle">Good food.<br><em>Honest stories.</em></h2>
+                <p class="lede">Been to Zahraan? Tell us about your meal, your favourite dish and the moments that made your visit yours.</p>
+                <a class="reviews-read" href="https://maps.app.goo.gl/sQ2WRVr72xXwnDPX9" target="_blank" rel="noopener noreferrer">Read our reviews on Google <span aria-hidden="true">&nearr;</span></a>
+              </div>
+              <div class="review-invite">
+                <span class="review-invite-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16 3a2.1 2.1 0 0 1 3 3L8 17l-4 1 1-4Z"/></svg></span>
+                <p class="review-eyebrow">Your experience matters</p>
+                <h3>How was your<br>visit to Zahraan?</h3>
+                <p>Your feedback helps our kitchen grow and helps the next guest discover their new favourite.</p>
+                <a class="btn" href="https://maps.app.goo.gl/sQ2WRVr72xXwnDPX9" target="_blank" rel="noopener noreferrer">Write a Review <span aria-hidden="true">&nearr;</span></a>
+                <small>Opens Google Maps. Choose “Write a review” on our listing.</small>
               </div>
             </div>
-            <div class="nl">
+            <div class="nl reviews-social">
               <h3 class="fx" data-cms="home.reviews.newsletterTitle">We'd love to stay in touch.</h3>
               <p class="fx d-6" data-cms="home.reviews.newsletterText">Hear about the weekend special
                 first, plus new dishes, festival menus and the odd spice story.</p>
@@ -434,6 +452,7 @@
         </div>
         <div class="col-6 col-md-3 fx d-16">
           <h5>Locate Us</h5>
+          <a href="#amenities">Amenities</a><a href="#reviews">Reviews &amp; Write a Review</a>
           <p class="js-addr">1st Floor, Plot No: 2 &amp; 3, 1st Cross, Nellithope, Anna Nagar, Puducherry, 605005</p>
           <p class="js-today">Monday – Sunday · 11:00 AM – 11:00 PM</p><a href="pages/visit.html">Visit &amp;
             Hours</a><a class="js-dir" target="_blank" rel="noopener">Get Directions →</a>
@@ -441,7 +460,6 @@
         <div class="col-6 col-md-3 fx d-24">
           <h5>Call Us</h5>
           <a class="js-tel" href="tel:+918870073370">+91 88700 73370</a>
-          <a href="mailto:zahraan@gmail.com" class="js-mail">zahraan@gmail.com</a>
           <h5 class="foot-sub">Stay Connected</h5>
           <div class="foot-social">
             <a class="fs-btn fs-ig js-ig" href="https://www.instagram.com/zahraan_pondicherry/" target="_blank"
@@ -492,7 +510,7 @@
           </svg><span>All menus</span></button>
         <nav class="mp-nav" aria-label="Primary"><a href="index.html">Home</a><a href="pages/menu.html"
             class="on">Menu</a><a href="pages/spice-map.html">Spice Map</a><a href="pages/about.html">Our Story</a><a
-            href="pages/visit.html">Visit</a></nav><a href="https://wa.me/918870073370" target="_blank" rel="noopener"
+            href="pages/visit.html">Contact</a></nav><a href="https://wa.me/918870073370" target="_blank" rel="noopener"
           class="icon-btn wa-mob" aria-label="WhatsApp Zahraan"><svg width="20" height="20">
             <use href="#i-wa" />
           </svg></a>
@@ -504,6 +522,7 @@
             <use href="#i-heart" />
           </svg><span class="fav-cnt" id="favCount2">0</span></button><button class="icon-btn bag-btn" id="mpBag"
           data-open="bag" aria-label="Your order"><svg width="18" height="18">
+            rd
             <use href="#i-bag" />
           </svg><span class="bag-cnt" id="bagCount2">0</span></button><a href="tel:+918870073370"
           class="icon-btn js-call" id="mpCall" aria-label="Call Zahraan"><svg width="20" height="20">
@@ -513,20 +532,6 @@
     <div id="mpView"></div>
   </div>
 
-  <div class="fab-stack" aria-label="Quick actions">
-    <button class="top-fab" id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
-    </button>
-    <a class="wa-fab" id="waFloat" href="https://wa.me/918870073370" target="_blank" rel="noopener"
-      aria-label="Chat or order on WhatsApp" title="Order on WhatsApp">
-      <svg width="28" height="28">
-        <use href="#i-wa" />
-      </svg>
-    </a>
-  </div>
 
   <div class="scrim" id="scrim"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Dish details" data-lenis-prevent></div>
