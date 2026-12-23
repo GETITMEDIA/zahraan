@@ -36,6 +36,7 @@
       <button class="btn btn-light" id="tabOrdersBtn">Orders (<span id="ordCountBadge">0</span>)</button>
       <button class="btn btn-light" id="tabBookingsBtn">Table Bookings (<span id="bkCountBadge">0</span>)</button>
       <a class="btn btn-line" href="../index.html">← View Website</a>
+      <button class="btn btn-line" id="admLogoutBtn" type="button">Logout</button>
       <button class="btn btn-gold" id="addBtn">+ Add New Dish</button>
     </div>
   </header>
@@ -398,9 +399,6 @@
       // ================= Admin Password Gate =================
       const ADM_PASS = 'Zahraan@123';
       const lockEl = $('#admLock');
-      if (sessionStorage.getItem('ak-adm-ok') === '1') {
-        lockEl.style.display = 'none';
-      }
       $('#admLockForm').addEventListener('submit', e => {
         e.preventDefault();
         if ($('#admPassInput').value === ADM_PASS) {
